@@ -32,7 +32,7 @@ _Replace this line with your site's question and audience, or a short descriptio
 
 ## Live site
 
-https://your-username.github.io/your-repo-name/
+https://sharmel1.github.io/Absolute-steller/
 
 ## Data notes
 
