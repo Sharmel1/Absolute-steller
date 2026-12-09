@@ -346,3 +346,113 @@ Update AGENT_LOG.md.
 Explain your implementation plan before making changes and wait for my approval. Do not implement Q8–Q10 yet. Do not automatically create a pull request or merge changes into main."
 - **Agent produced:** Added an independent Q7 section with a bedroom-count selector populated from the CSV, exact bedroom matching, inclusive valid-price filtering, city/state medians and qualifying counts, an exact written answer, and a horizontal chart that highlights every lowest-price tie in royal blue. Added missing/empty states, navigation, responsive styling, and the Q7 method note; Q1–Q6 calculations and controls remain separate.
 - **Checked or changed:** Started from clean `main` at the same commit as fetched `origin/main`. Independently calculated city medians and counts from the original CSV using Python `csv` and `Decimal`, then independently recalculated in the browser from the CSV and matched every chart row for 1–4 bedrooms. Results include 1 bedroom: Urbana, IL, $82,500.00 (5 sales; 200 total across 15 cities); 2 bedrooms: Urbana, IL, $135,500.00 (152 sales; 3,101 total across 18 cities); 3 bedrooms: Champaign, IL, $215,000.00 (1,106 sales; 17,028 total across 18 cities); and 4 bedrooms: Urbana, IL, $270,000.00 (263 sales; 11,211 total across 18 cities). The original CSV has no missing bedroom or sale-price values; synthetic browser cases confirmed blank bedroom/price/city/state values are skipped, $10,000 and $5,000,000 are included, values outside the range and other bedroom counts are excluded, two tied winners are both reported and highlighted, and a selection with no qualifying records displays an empty state. Compared Q1–Q6 section DOM before and after Q7 selections and the city search; all six remained unchanged, and city search did not affect Q7. A patch-context review caught city/state trimming landing in the existing Q1 summarizer; restored its original code and confined trimming to Q7, then reran the CSV/browser checks. Early test assertions also needed correction for comma-formatted counts, singular “bedroom,” and a malformed blank-state fixture; these were test-harness issues, not application failures. Tested on `127.0.0.1:8765`; at 390px the page had no horizontal overflow, and the browser reported zero errors or warnings. Verified all five original dataset files are unchanged. No pull request was created and no merge was performed.
+
+## 2026-12-09: Add interactive Q8-Q10 analyses
+
+- **Asked:** "Q8: Which city has the shortest median days on market for a selected price range?
+
+Provide minimum and maximum sale price controls.
+
+Include a draggable range slider synchronized with minimum and maximum number inputs.
+
+Calculate days on market as contract_date minus list_date.
+
+Use only rows with both dates available.
+
+Apply the selected price range and applicable assignment eligibility rules.
+
+Calculate each city's median days on market and number of sales used.
+
+Identify the city with the shortest median days on market, including all ties.
+
+Provide a dynamic written answer and horizontal bar chart.
+
+Q9: How many sales were recorded each month for a selected city and year?
+
+Provide city and year selectors.
+
+Use all rows with a sale date, without imposing the valid-price restriction.
+
+Calculate the number of sales recorded in each month from January through December.
+
+Include all 12 months, even months with zero sales.
+
+Identify the month with the most sales and report all ties.
+
+Provide a dynamic written answer containing exact sales counts.
+
+Create a chronological monthly bar chart.
+
+Q10: What is the median distance to campus for homes meeting selected conditions?
+
+Provide a campus area selector.
+
+Provide a maximum budget input.
+
+Provide a minimum bedroom-count selector.
+
+Use miles_to_campus to calculate the median distance to campus.
+
+Count the sales meeting the selected conditions.
+
+Follow the assignment's valid-price and missing-value rules.
+
+Do not treat missing distance values as zero.
+
+Clearly distinguish matching sales counts from valid distance counts if they differ.
+
+Provide a dynamic written answer containing the median distance in miles and qualifying sales count.
+
+Create a chart that communicates the median campus distance and distribution of qualifying distances.
+
+Interactive requirements
+
+Calculate all results directly from the CSV.
+
+Do not hardcode answers or limit calculations to default selections.
+
+Automatically update both written answers and charts when applicable controls change.
+
+Ensure Q1–Q6 always use their original full-dataset calculations and remain unaffected by interactive filters.
+
+Report all ties accurately.
+
+Handle missing values and selections with no qualifying records.
+
+Provide clear messages when no results are available.
+
+Validate minimum and maximum inputs.
+
+Keep controls accessible and mobile-friendly.
+
+Add navigation links for Q7–Q10.
+
+Match the existing website's design, typography, and colors.
+
+Testing and verification
+
+Independently verify calculations using the original CSV.
+
+Test multiple different selections for every interactive question.
+
+Test exact bedroom matching, inclusive price boundaries, missing values, ties, zero-sales months, and empty results.
+
+Confirm that both written answers and charts update correctly.
+
+Confirm that Q1–Q6 remain unchanged.
+
+Test for JavaScript errors and browser warnings.
+
+Use 127.0.0.1 for local browser testing instead of 0.0.0.0.
+
+Do not read or print environment-variable values.
+
+Update AGENT_LOG.md with implementation and testing details.
+
+Explain your implementation plan before making changes and wait for my approval.
+
+After implementation, provide a detailed verification summary. Do not automatically create a pull request or merge changes into main."
+- **Agent produced:** Added independent Q8–Q10 sections to `index.html`, with dynamic CSV-backed controls, written summaries, charts, missing/empty states, and Q7–Q10 navigation. Q8 uses accessible two-handle draggable price controls synchronized with numeric inputs; Q9 shows all calendar months and exact counts; Q10 reports matching sales separately from valid distances and draws a distance histogram with a median marker. Added Q8–Q10 methodology notes and responsive styling.
+- **Checked or changed:** Independently recalculated the displayed results from `data/college_town_home_sales.csv`. Q8’s default valid-price cohort has 28,028 dated sales across 18 cities; all five cities tied at 7 median days are reported. For $200,000–$300,000 inclusive, the 4,742 dated sales yield three fastest ties at 5 days (Champaign 537, Savoy 18, and West Lafayette 295); every chart row matched the independent calculation. Verified the exact $5,000,000 boundary from the CSV and synthetic $10,000 inclusion, below-boundary exclusion, and missing-date exclusion. Q9’s Carrboro, NC 2024 counts matched all 12 independent monthly values (56 total, with March and May tied at 7); zero-month and empty-result cases retained 12 bars, and a synthetic $0 sale confirmed no price restriction. Q10’s default Purdue selection matched 4,612 sales, 4,612 valid distances, and a 3.8-mile median. University of Michigan with a $300,000 budget and minimum 2 bedrooms matched 177 sales/distances, a 3.0-mile median, and every histogram bin; minimum 3 bedrooms yielded 123 and 3.1 miles. Synthetic cases confirmed both valid-price boundaries, exclusion of out-of-range prices, and a matching sale with missing distance counted separately.
+
+  Browser testing on `127.0.0.1:8765` confirmed price input/slider synchronization, pointer dragging and keyboard operation, validation and empty states, royal-blue tie highlighting, Q7 exact-bedroom behavior, and identical full DOM for Q1–Q6 before and after interactive selections. Tested 320px, 390px, and desktop viewports without page-level horizontal overflow; the Q10 histogram remains horizontally scrollable on mobile. Console reported zero errors and warnings. JavaScript syntax, unique IDs, and diff whitespace checks passed; all five original dataset files remain unchanged. The first slider implementation did not receive pointer events; browser testing exposed this, so it was replaced with keyboard-accessible draggable handles and retested successfully. No pull request or merge was made.
