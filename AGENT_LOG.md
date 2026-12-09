@@ -165,3 +165,126 @@ Confirm that missing sale prices are not treated as zero, all written answers ma
 If any corrections are necessary, implement and test them. Update AGENT_LOG.md and provide a final verification summary. Do not automatically merge changes."
 - **Agent produced:** Replaced alphabetical tie-breaking ranks with exact-rational mean comparisons and shared competition ranks; kept alphabetical ordering only for display. Q2 now compares percentage gaps exactly and lists every tied leader with each leader's mean and median. Tied chart labels are offset for legibility, and blank prices are skipped before numeric conversion.
 - **Checked or changed:** Exact `Fraction` calculations over the CSV found zero missing sale prices, no equal city means in either Q3 cohort, a unique Q2 leader (Athens, GA), and a unique Q1 leader (Davis, CA). Browser synthetic cases verified three cities tied for the highest Q2 gap are all reported and their grouped bars match the table; equal Q3 means share rank 2 and the following city receives rank 4; blank sale prices do not count as zero; rank movement text/table/chart agree. On the real CSV, all Q2 chart values matched their table values and Q3 showed 18 cities with the expected three changes. Search and sort left all Q1–Q3 sections unchanged. JavaScript console had zero errors or warnings; all five original dataset files still match `HEAD`. The 127.0.0.1 server was stopped; no pull request or merge was made.
+
+## 2026-12-09: Add Q4-Q6 campus-area analysis
+
+- **Asked:** "Read AGENTS.md, docs/data_description_sheet.md, AGENT_LOG.md, and the existing index.html before making any changes. Work from the latest main branch.
+
+Preserve the completed Q1, Q2, and Q3 sections and all existing functionality. Implement Q4, Q5, and Q6 for my College-Town Home Sales Dashboard.
+
+Q4: Percentage change in median sale prices from 2024 to 2025
+
+Group sales by campus area using the university column.
+
+Apply the valid sale price range of $10,000 to $5,000,000, inclusive.
+
+Determine the year using sale_date.
+
+Calculate the median sale price for each campus area in 2024 and 2025.
+
+Calculate percentage change using ((2025 median - 2024 median) / 2024 median) × 100.
+
+Identify the campus area with the largest percentage increase and every campus area that experienced a decrease.
+
+Report all ties.
+
+Provide a written answer containing exact numerical results.
+
+Create a diverging bar chart showing positive and negative percentage changes for all campus areas.
+
+Q5: Median days on market
+
+Group sales by campus area using the university column.
+
+Calculate days on market as contract_date minus list_date.
+
+Use only rows with both dates available.
+
+Apply the assignment's valid-price rule where required.
+
+Do not treat missing dates as zero.
+
+Calculate the median days on market for each campus area.
+
+Identify the fastest-selling and slowest-selling campus areas, including all ties.
+
+Provide a written answer containing exact numerical results.
+
+Create a horizontal bar chart showing median days on market for each campus area.
+
+Include qualifying sales counts.
+
+Q6: Property tax burden
+
+Group sales by campus area using the university column.
+
+Use qualifying sale prices and corresponding annual property tax values.
+
+Verify the property tax column name and missing-value rules using the dataset documentation.
+
+Calculate the property tax burden as (sum of qualifying annual property taxes / sum of corresponding sale prices) × 100.
+
+Do not calculate an unweighted average of individual property tax percentages.
+
+Do not treat missing property taxes as zero.
+
+Identify the campus areas with the highest and lowest property tax burdens, including all ties.
+
+Provide a written answer containing exact percentages.
+
+Create a horizontal bar chart showing the property tax burden for each campus area.
+
+Additional requirements
+
+Clearly label the new sections Q4, Q5, and Q6.
+
+Include all 11 campus areas where qualifying data is available.
+
+Ensure Q1 through Q6 remain unchanged when visitors apply website filters.
+
+Calculate all answers directly from the CSV rather than hardcoding results.
+
+Preserve all five original dataset files.
+
+Match the existing website's typography, colors, and layout.
+
+Include chart titles, labels, units, and properly formatted numerical values.
+
+Independently verify the calculations against the original dataset.
+
+Test that all six written answers match their charts.
+
+Verify that existing Q1 through Q3 functionality remains unchanged.
+
+Test for JavaScript errors and browser warnings.
+
+Use 127.0.0.1 for local browser testing instead of 0.0.0.0.
+
+Do not read or print environment-variable values.
+
+Update AGENT_LOG.md.
+
+Explain your implementation plan before making changes.
+
+After implementation and successful testing, provide a verification summary.
+
+Do not automatically merge changes into main."
+- **Agent produced:** Added CSV-driven Q4 median-price changes and a diverging chart, Q5 median days-on-market values/counts and a horizontal chart, and Q6 weighted property-tax burdens and a horizontal chart. Added navigation, responsive styling and analysis-rule notes without connecting the new results to the city search/sort controls.
+- **Checked or changed:** Recomputed Q1-Q6 independently from the original CSV and matched all written answers with their charts/tables. The 11 campus areas' Q4 changes range from +1.07831244% to +7.55102041%; Illinois Urbana-Champaign leads at +7.55102041%, with decreases at North Carolina-Chapel Hill (-4.63087248%) and California-Davis (-1.66666667%). Q5 has four fastest ties at 7 days and Georgia is slowest at 27 days; the table/chart include qualifying counts. Q6 ranges from Purdue at 0.62972504% to Virginia at 49.43813385%, using the documented tax_annual_amount column and excluding missing tax values; the documented $1,000,000,000 tax record is included as reported. Browser checks confirmed Q1-Q3 answers, city search/sort independence for all six sections, 11 displayed campus areas, price boundaries, synthetic tie/missing-date/missing-tax cases, and weighted tax arithmetic. A first Q3 verifier incorrectly assumed SVG rank labels were grouped by side; its failed assertion exposed the test assumption, and checking labels by their axis coordinates confirmed the chart agrees with the written ranks. A 320px viewport check also caught horizontal navigation overflow, fixed by wrapping the smallest-screen header. The site was tested on 127.0.0.1 with zero console errors or warnings. All five dataset files remain unchanged; no merge was performed.
+
+## 2026-12-09: Verify Q5 ties and Q6 tax outlier
+
+- **Asked:** "Before creating the pull request, complete the following final verification:
+
+- Confirm that Q5's written answer explicitly names all four campus areas tied at 7 median days on market.
+- Verify that Q6 follows the assignment's property tax eligibility rules.
+- Identify the record containing the $1 billion annual property tax value and confirm whether the dataset documentation discusses this anomaly.
+- Calculate Virginia's property tax burden both with and without this anomalous value for future use in the P1 data quality reflection.
+- Do not change Q6's official calculation unless required by the assignment instructions.
+- Ensure all six written answers match their charts.
+- Confirm that all five original dataset files remain unchanged.
+- Record the verification results in AGENT_LOG.md.
+
+Do not automatically merge or create a pull request yet."
+- **Agent produced:** Confirmed the four Q5 fastest-selling ties, verified Q6's price/tax inclusion rules, identified the exceptional Virginia record, and calculated Virginia's burden with and without excluding the full paired record. No Q6 calculation or chart code was changed.
+- **Checked or changed:** Q5 explicitly names University of Illinois Urbana-Champaign (2,868 qualifying sales), University of Michigan (2,448), University of Virginia (2,049), and University of Wisconsin-Madison (4,628), each at 7 days. Q6 uses `tax_annual_amount`, includes only rows with a $10,000-$5,000,000 sale price and a reported tax, and sums each matching sale price in the denominator; missing taxes and their prices are excluded rather than treated as zero. The only $1,000,000,000.0 value is listing `bcbf6944d830` in Charlottesville, VA (University of Virginia), with a qualifying $849,000 sale price. The data description explicitly flags that one annual tax bill is exactly $1,000,000,000. Virginia's official burden remains $1,017,399,449.0 / $2,057,924,460 × 100 = 49.43813385%. Excluding the entire paired record gives $17,399,449.0 / $2,057,075,460 × 100 = 0.84583426%; if only the tax value were removed while retaining its sale price, the ratio would instead be 0.84548531%, but that does not keep the paired eligibility consistent. Browser assertions confirmed the Q1-Q6 answer/chart/table relationships and filter independence; the console reported zero errors and warnings. All five original dataset files remain unchanged. No pull request was created and no merge was performed.
