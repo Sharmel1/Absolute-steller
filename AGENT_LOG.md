@@ -288,3 +288,61 @@ Do not automatically merge changes into main."
 Do not automatically merge or create a pull request yet."
 - **Agent produced:** Confirmed the four Q5 fastest-selling ties, verified Q6's price/tax inclusion rules, identified the exceptional Virginia record, and calculated Virginia's burden with and without excluding the full paired record. No Q6 calculation or chart code was changed.
 - **Checked or changed:** Q5 explicitly names University of Illinois Urbana-Champaign (2,868 qualifying sales), University of Michigan (2,448), University of Virginia (2,049), and University of Wisconsin-Madison (4,628), each at 7 days. Q6 uses `tax_annual_amount`, includes only rows with a $10,000-$5,000,000 sale price and a reported tax, and sums each matching sale price in the denominator; missing taxes and their prices are excluded rather than treated as zero. The only $1,000,000,000.0 value is listing `bcbf6944d830` in Charlottesville, VA (University of Virginia), with a qualifying $849,000 sale price. The data description explicitly flags that one annual tax bill is exactly $1,000,000,000. Virginia's official burden remains $1,017,399,449.0 / $2,057,924,460 × 100 = 49.43813385%. Excluding the entire paired record gives $17,399,449.0 / $2,057,075,460 × 100 = 0.84583426%; if only the tax value were removed while retaining its sale price, the ratio would instead be 0.84548531%, but that does not keep the paired eligibility consistent. Browser assertions confirmed the Q1-Q6 answer/chart/table relationships and filter independence; the console reported zero errors and warnings. All five original dataset files remain unchanged. No pull request was created and no merge was performed.
+
+## 2026-12-09: Add Q7 bedroom-count city medians
+
+- **Asked:** "Read AGENTS.md, docs/data_description_sheet.md, AGENT_LOG.md, and the existing index.html before making any changes. Work from the latest main branch.
+
+Preserve all completed Q1–Q6 sections and existing functionality.
+
+Implement Q7 only: Which city has the lowest median sale price for a selected number of bedrooms?
+
+Requirements:
+
+Provide an interactive bedroom-count selector.
+
+Match the selected bedroom count exactly, not a minimum.
+
+Apply the valid sale price range of $10,000–$5,000,000, inclusive.
+
+Calculate the median sale price and qualifying sales count for each city.
+
+Identify the city with the lowest median sale price and report all ties.
+
+Provide a written answer containing the exact numerical results.
+
+Create a horizontal bar chart showing each qualifying city's median sale price.
+
+Highlight the city or cities with the lowest median sale price in royal blue.
+
+Automatically update both the written answer and chart when applicable filters change.
+
+Handle missing values and selections with no qualifying records.
+
+Add Q7 to the website navigation.
+
+Match the existing website design.
+
+Ensure Q1–Q6 remain unaffected by filters.
+
+Testing:
+
+Independently verify calculations against the original CSV.
+
+Test multiple bedroom selections, ties, missing values, and empty results.
+
+Confirm that the written answer matches the chart.
+
+Preserve all five original dataset files.
+
+Use 127.0.0.1 for local browser testing.
+
+Check for JavaScript errors and browser warnings.
+
+Do not read or print environment-variable values.
+
+Update AGENT_LOG.md.
+
+Explain your implementation plan before making changes and wait for my approval. Do not implement Q8–Q10 yet. Do not automatically create a pull request or merge changes into main."
+- **Agent produced:** Added an independent Q7 section with a bedroom-count selector populated from the CSV, exact bedroom matching, inclusive valid-price filtering, city/state medians and qualifying counts, an exact written answer, and a horizontal chart that highlights every lowest-price tie in royal blue. Added missing/empty states, navigation, responsive styling, and the Q7 method note; Q1–Q6 calculations and controls remain separate.
+- **Checked or changed:** Started from clean `main` at the same commit as fetched `origin/main`. Independently calculated city medians and counts from the original CSV using Python `csv` and `Decimal`, then independently recalculated in the browser from the CSV and matched every chart row for 1–4 bedrooms. Results include 1 bedroom: Urbana, IL, $82,500.00 (5 sales; 200 total across 15 cities); 2 bedrooms: Urbana, IL, $135,500.00 (152 sales; 3,101 total across 18 cities); 3 bedrooms: Champaign, IL, $215,000.00 (1,106 sales; 17,028 total across 18 cities); and 4 bedrooms: Urbana, IL, $270,000.00 (263 sales; 11,211 total across 18 cities). The original CSV has no missing bedroom or sale-price values; synthetic browser cases confirmed blank bedroom/price/city/state values are skipped, $10,000 and $5,000,000 are included, values outside the range and other bedroom counts are excluded, two tied winners are both reported and highlighted, and a selection with no qualifying records displays an empty state. Compared Q1–Q6 section DOM before and after Q7 selections and the city search; all six remained unchanged, and city search did not affect Q7. A patch-context review caught city/state trimming landing in the existing Q1 summarizer; restored its original code and confined trimming to Q7, then reran the CSV/browser checks. Early test assertions also needed correction for comma-formatted counts, singular “bedroom,” and a malformed blank-state fixture; these were test-harness issues, not application failures. Tested on `127.0.0.1:8765`; at 390px the page had no horizontal overflow, and the browser reported zero errors or warnings. Verified all five original dataset files are unchanged. No pull request was created and no merge was performed.

@@ -568,7 +568,7 @@
 
     .q3-load-state[hidden] { display: none; }
 
-    .q4-chart, .q5-chart, .q6-chart {
+    .q4-chart, .q5-chart, .q6-chart, .q7-chart {
       display: grid;
       gap: 12px;
     }
@@ -641,6 +641,65 @@
 
     .q5-value { color: var(--ink); }
     .q6-value { color: var(--ink); }
+
+    .q7-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .q7-toolbar select { min-width: 170px; }
+
+    .q7-chart-row {
+      display: grid;
+      grid-template-columns: minmax(190px, 250px) minmax(0, 1fr) minmax(145px, 175px);
+      align-items: center;
+      gap: 14px;
+    }
+
+    .q7-city {
+      font-size: 0.86rem;
+      font-weight: 750;
+    }
+
+    .q7-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #edf2ee;
+    }
+
+    .q7-bar {
+      height: 100%;
+      min-width: 2px;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #70a989, var(--green));
+    }
+
+    .q7-bar.is-lowest { background: royalblue; }
+
+    .q7-value {
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .q7-value.is-lowest, .q7-city.is-lowest { color: royalblue; }
+
+    .q7-load-state {
+      margin: 12px 0 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .q7-load-state[hidden] { display: none; }
 
     .empty-state, .load-state {
       padding: 38px 22px;
@@ -743,17 +802,18 @@
       .q2-city { font-size: 0.82rem; }
       .q2-bar-line { grid-template-columns: minmax(30px, 1fr) minmax(96px, 112px); gap: 8px; }
       .q2-value { font-size: 0.74rem; }
-      .q4-chart, .q5-chart, .q6-chart { gap: 16px; }
-      .q4-chart-row, .q5-chart-row, .q6-chart-row {
+      .q4-chart, .q5-chart, .q6-chart, .q7-chart { gap: 16px; }
+      .q4-chart-row, .q5-chart-row, .q6-chart-row, .q7-chart-row {
         grid-template-columns: minmax(0, 1fr) minmax(118px, auto);
         grid-template-areas:
           "campus value"
           "track track";
         gap: 7px 8px;
       }
-      .q4-campus, .q5-campus, .q6-campus { grid-area: campus; font-size: 0.8rem; }
-      .q4-diverging-track, .q5-track, .q6-track { grid-area: track; }
-      .q4-value, .q5-value, .q6-value { grid-area: value; font-size: 0.74rem; }
+      .q4-campus, .q5-campus, .q6-campus, .q7-city { grid-area: campus; font-size: 0.8rem; }
+      .q4-diverging-track, .q5-track, .q6-track, .q7-track { grid-area: track; }
+      .q4-value, .q5-value, .q6-value, .q7-value { grid-area: value; font-size: 0.74rem; }
+      .q7-toolbar { align-items: flex-start; flex-direction: column; }
       .method { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
       .method-card, .source-card { padding: 21px; }
     }
@@ -791,6 +851,7 @@
         <a href="#q4">Q4</a>
         <a href="#q5">Q5</a>
         <a href="#q6">Q6</a>
+        <a href="#q7">Q7</a>
         <a href="#cities">City prices</a>
         <a href="#method">Method</a>
         <a href="#source">Source</a>
@@ -994,6 +1055,29 @@
       </div>
     </section>
 
+    <section class="content shell analysis-section" id="q7" aria-labelledby="q7-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Question 7</p>
+          <h2 id="q7-heading">Q7: Which city has the lowest median sale price for a selected number of bedrooms?</h2>
+          <p class="analysis-answer" id="q7-answer" role="status">Choose an exact bedroom count to calculate city medians.</p>
+        </div>
+        <span class="result-count" id="q7-result-count">Choose a bedroom count</span>
+      </div>
+      <div class="analysis-card">
+        <label class="q7-toolbar" for="q7-bedrooms">
+          <span>Exact bedroom count</span>
+          <select id="q7-bedrooms">
+            <option value="">Choose bedrooms</option>
+          </select>
+        </label>
+        <p class="analysis-chart-title">Median sale price by city for the selected bedroom count</p>
+        <p class="analysis-evidence">Each city uses sales with exactly the selected number of bedrooms and sale prices from $10,000 to $5,000,000, inclusive. Lowest-price ties are highlighted in royal blue.</p>
+        <div class="q7-chart" id="q7-chart" role="list" aria-label="Horizontal bar chart of median sale prices by city for the selected exact bedroom count"></div>
+        <p class="q7-load-state" id="q7-load-state" role="status">Choose a bedroom count to show qualifying cities.</p>
+      </div>
+    </section>
+
     <section class="content shell" id="cities" aria-labelledby="cities-heading">
       <div class="section-heading">
         <div>
@@ -1050,6 +1134,7 @@
             <li>Use the median unless a question specifically asks for the mean, and report every tie.</li>
             <li>Missing values stay missing, not zero. Days on market is contract date minus list date, using only rows with both dates; year and month come from sale date.</li>
             <li>Q4–Q6 use prices from $10,000 to $5,000,000, inclusive. Q4 groups by sale year; Q5 requires both listing dates; Q6 uses available tax_annual_amount values and weights their sum by the corresponding qualifying sale-price sum.</li>
+            <li>Q7 matches the selected integer bedroom count exactly, uses the inclusive valid sale-price range, and omits missing or invalid bedroom, city, state, and price values.</li>
             <li>Keep sales with repeated street addresses. Use listing_id as the unique sale identifier.</li>
           </ul>
         </article>
@@ -1124,6 +1209,11 @@
     const q6ResultCount = document.getElementById("q6-result-count");
     const q6Chart = document.getElementById("q6-chart");
     const q6Rows = document.getElementById("q6-rows");
+    const q7Answer = document.getElementById("q7-answer");
+    const q7ResultCount = document.getElementById("q7-result-count");
+    const q7Bedrooms = document.getElementById("q7-bedrooms");
+    const q7Chart = document.getElementById("q7-chart");
+    const q7LoadState = document.getElementById("q7-load-state");
     const searchElement = document.getElementById("city-search");
     const sortElement = document.getElementById("sort-order");
     const resultCount = document.getElementById("result-count");
@@ -1131,6 +1221,8 @@
     const emptyState = document.getElementById("empty-state");
     let cities = [];
     let q1Cities = [];
+    let q7Records = null;
+    let q7Columns = null;
 
     function parseCSV(text) {
       const records = [];
@@ -1962,6 +2054,150 @@
       }
     }
 
+    function summarizeQ7(records, cityIndex, stateIndex, priceIndex, bedsIndex, selectedBedrooms) {
+      const grouped = new Map();
+      let qualifyingSales = 0;
+
+      for (const record of records) {
+        const bedsText = (record[bedsIndex] || "").trim();
+        const priceText = (record[priceIndex] || "").trim();
+        if (!bedsText || !priceText) continue;
+
+        const beds = Number(bedsText);
+        const price = Number(priceText);
+        const city = (record[cityIndex] || "").trim();
+        const state = (record[stateIndex] || "").trim();
+        if (
+          !Number.isSafeInteger(beds) ||
+          beds < 0 ||
+          beds !== selectedBedrooms ||
+          !Number.isSafeInteger(price) ||
+          price < minimumValidPrice ||
+          price > maximumValidPrice ||
+          !city ||
+          !state
+        ) continue;
+
+        const key = `${city}\u0000${state}`;
+        if (!grouped.has(key)) grouped.set(key, { city, state, prices: [] });
+        grouped.get(key).prices.push(price);
+        qualifyingSales += 1;
+      }
+
+      const cities = Array.from(grouped.values(), (group) => {
+        group.prices.sort((a, b) => a - b);
+        return {
+          city: group.city,
+          state: group.state,
+          median: median(group.prices),
+          sales: group.prices.length
+        };
+      });
+
+      return { cities, qualifyingSales };
+    }
+
+    function renderQ7(records, cityIndex, stateIndex, priceIndex, bedsIndex, selectedValue) {
+      q7Chart.replaceChildren();
+      if (selectedValue === "") {
+        q7Answer.textContent = "Choose an exact bedroom count to calculate city medians.";
+        q7ResultCount.textContent = "Choose a bedroom count";
+        q7LoadState.textContent = "Choose a bedroom count to show qualifying cities.";
+        q7LoadState.hidden = false;
+        return;
+      }
+
+      const selectedBedrooms = Number(selectedValue);
+      if (!Number.isSafeInteger(selectedBedrooms) || selectedBedrooms < 0) {
+        q7Answer.textContent = "Select a valid bedroom count.";
+        q7ResultCount.textContent = "Results unavailable";
+        q7LoadState.textContent = "Select a valid bedroom count.";
+        q7LoadState.hidden = false;
+        return;
+      }
+
+      const summary = summarizeQ7(
+        records,
+        cityIndex,
+        stateIndex,
+        priceIndex,
+        bedsIndex,
+        selectedBedrooms
+      );
+      if (summary.cities.length === 0) {
+        q7Answer.textContent = `No qualifying sales were found for exactly ${selectedBedrooms} ${selectedBedrooms === 1 ? "bedroom" : "bedrooms"} in the valid price range.`;
+        q7ResultCount.textContent = "0 qualifying sales";
+        q7LoadState.textContent = "No cities have qualifying sales for this bedroom count.";
+        q7LoadState.hidden = false;
+        return;
+      }
+
+      const lowestMedian = Math.min(...summary.cities.map((city) => city.median));
+      const lowestCities = summary.cities.filter((city) => city.median === lowestMedian);
+      const winnerDetails = lowestCities.map((city) =>
+        `${city.city}, ${city.state} (${countFormat.format(city.sales)} qualifying ${city.sales === 1 ? "sale" : "sales"})`
+      );
+      const joinedWinners = winnerDetails.length > 1
+        ? `${winnerDetails.slice(0, -1).join("; ")} and ${winnerDetails.at(-1)}`
+        : winnerDetails[0];
+      q7Answer.textContent = `For exactly ${selectedBedrooms} ${selectedBedrooms === 1 ? "bedroom" : "bedrooms"}, ${joinedWinners} ${lowestCities.length > 1 ? "tie" : "has"} the lowest median sale price at ${preciseCurrency.format(lowestMedian)}.`;
+      q7ResultCount.textContent = `${summary.cities.length} cities · ${countFormat.format(summary.qualifyingSales)} qualifying sales`;
+      q7LoadState.hidden = true;
+
+      q7Chart.setAttribute(
+        "aria-label",
+        `Horizontal bar chart of median sale prices for cities with exactly ${selectedBedrooms} ${selectedBedrooms === 1 ? "bedroom" : "bedrooms"}`
+      );
+      const chartCities = [...summary.cities].sort((a, b) =>
+        a.median - b.median || a.city.localeCompare(b.city) || a.state.localeCompare(b.state)
+      );
+      const maximumMedian = Math.max(...chartCities.map((city) => city.median));
+      for (const city of chartCities) {
+        const isLowest = city.median === lowestMedian;
+        const row = document.createElement("div");
+        const label = document.createElement("span");
+        const track = document.createElement("div");
+        const bar = document.createElement("div");
+        const value = document.createElement("span");
+        row.className = "q7-chart-row";
+        row.setAttribute("role", "listitem");
+        label.className = `q7-city${isLowest ? " is-lowest" : ""}`;
+        label.textContent = `${city.city}, ${city.state}`;
+        track.className = "q7-track";
+        track.setAttribute("aria-hidden", "true");
+        bar.className = `q7-bar${isLowest ? " is-lowest" : ""}`;
+        bar.style.width = `${(city.median / maximumMedian) * 100}%`;
+        track.append(bar);
+        value.className = `q7-value${isLowest ? " is-lowest" : ""}`;
+        value.textContent = `${preciseCurrency.format(city.median)} · n=${countFormat.format(city.sales)}`;
+        row.append(label, track, value);
+        q7Chart.append(row);
+      }
+    }
+
+    function populateQ7Bedrooms(records, bedsIndex) {
+      const bedroomCounts = new Set();
+      for (const record of records) {
+        const bedsText = (record[bedsIndex] || "").trim();
+        if (!bedsText) continue;
+        const beds = Number(bedsText);
+        if (Number.isSafeInteger(beds) && beds >= 0) bedroomCounts.add(beds);
+      }
+
+      for (const beds of [...bedroomCounts].sort((a, b) => a - b)) {
+        const option = document.createElement("option");
+        option.value = String(beds);
+        option.textContent = `${beds} ${beds === 1 ? "bedroom" : "bedrooms"}`;
+        q7Bedrooms.append(option);
+      }
+      q7Bedrooms.disabled = bedroomCounts.size === 0;
+      if (bedroomCounts.size === 0) {
+        q7Answer.textContent = "No valid bedroom counts are available in the sale data.";
+        q7ResultCount.textContent = "Results unavailable";
+        q7LoadState.textContent = "No valid bedroom counts are available.";
+      }
+    }
+
     function getSortedCities() {
       const query = searchElement.value.trim().toLocaleLowerCase();
       const filtered = cities.filter((city) =>
@@ -2030,6 +2266,7 @@
         const listDateIndex = headers.indexOf("list_date");
         const contractDateIndex = headers.indexOf("contract_date");
         const taxIndex = headers.indexOf("tax_annual_amount");
+        const bedsIndex = headers.indexOf("beds");
         if ([cityIndex, stateIndex, priceIndex, universityIndex, saleDateIndex, listDateIndex, contractDateIndex, taxIndex].some((index) => index < 0)) {
           throw new Error("The CSV is missing a required city, state, price, campus, date, or tax column.");
         }
@@ -2055,6 +2292,17 @@
         renderQ4(campusSummary.q4);
         renderQ5(campusSummary.q5);
         renderQ6(campusSummary.q6);
+
+        if (bedsIndex >= 0) {
+          q7Records = records;
+          q7Columns = { cityIndex, stateIndex, priceIndex, bedsIndex };
+          populateQ7Bedrooms(records, bedsIndex);
+        } else {
+          q7Bedrooms.disabled = true;
+          q7Answer.textContent = "Bedroom data is unavailable, so Q7 could not be calculated.";
+          q7ResultCount.textContent = "Results unavailable";
+          q7LoadState.textContent = "The CSV does not contain a beds column.";
+        }
 
         cities = summarizeCities(records, cityIndex, stateIndex, priceIndex).cities;
 
@@ -2087,11 +2335,27 @@
         q6Answer.textContent = "Property tax burdens could not be calculated.";
         q6Evidence.textContent = "Sale data could not be loaded. Please try again later.";
         q6ResultCount.textContent = "Results unavailable";
+        q7Bedrooms.disabled = true;
+        q7Answer.textContent = "Bedroom-count medians could not be calculated.";
+        q7ResultCount.textContent = "Results unavailable";
+        q7LoadState.textContent = "Sale data could not be loaded. Please try again later.";
+        q7LoadState.setAttribute("role", "alert");
       }
     }
 
     searchElement.addEventListener("input", render);
     sortElement.addEventListener("change", render);
+    q7Bedrooms.addEventListener("change", () => {
+      if (!q7Records || !q7Columns) return;
+      renderQ7(
+        q7Records,
+        q7Columns.cityIndex,
+        q7Columns.stateIndex,
+        q7Columns.priceIndex,
+        q7Columns.bedsIndex,
+        q7Bedrooms.value
+      );
+    });
     loadData();
   </script>
 </body>
