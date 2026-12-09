@@ -386,6 +386,188 @@
 
     .q1-load-state[hidden] { display: none; }
 
+    .analysis-section { padding-top: 40px; }
+
+    .analysis-answer {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .analysis-evidence {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .analysis-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .analysis-chart-title {
+      margin: 0 0 14px;
+      font-weight: 800;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 650;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--green);
+    }
+
+    .legend-swatch.median { background: var(--gold); }
+    .legend-swatch.changed { background: var(--gold); }
+    .legend-swatch.unchanged { background: var(--green); }
+
+    .q2-chart {
+      display: grid;
+      gap: 12px;
+    }
+
+    .q2-chart-row {
+      display: grid;
+      grid-template-columns: minmax(130px, 185px) minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+    }
+
+    .q2-city {
+      font-size: 0.86rem;
+      font-weight: 750;
+    }
+
+    .q2-series { display: grid; gap: 5px; }
+
+    .q2-bar-line {
+      display: grid;
+      grid-template-columns: minmax(30px, 1fr) minmax(105px, 125px);
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q2-bar-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #edf2ee;
+    }
+
+    .q2-bar {
+      height: 100%;
+      min-width: 2px;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    .q2-bar.median { background: var(--gold); }
+
+    .q2-value {
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .analysis-table-wrap {
+      margin-top: 18px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .analysis-table {
+      min-width: 660px;
+      font-size: 0.88rem;
+    }
+
+    .analysis-table th, .analysis-table td { padding: 12px 16px; }
+    .analysis-table th { white-space: nowrap; }
+    .analysis-table .number-cell {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .q3-chart-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .q3-chart {
+      display: block;
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+    }
+
+    .q3-axis-label {
+      fill: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    .q3-city-label {
+      fill: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .q3-city-label.changed {
+      fill: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .q3-slope {
+      stroke: #8eaaa0;
+      stroke-width: 1.5;
+    }
+
+    .q3-slope.changed {
+      stroke: var(--gold);
+      stroke-width: 2.5;
+    }
+
+    .q3-point { fill: var(--green); }
+    .q3-point.changed { fill: var(--gold); }
+    .q3-guide { stroke: #e5ece7; stroke-width: 1; }
+    .q3-label-leader { stroke: #9aaea6; stroke-width: 1; }
+
+    .q3-load-state {
+      margin: 12px 0 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .q3-load-state[hidden] { display: none; }
+
     .empty-state, .load-state {
       padding: 38px 22px;
       color: var(--muted);
@@ -481,6 +663,12 @@
         gap: 8px;
       }
       .q1-chart-city, .q1-chart-value { font-size: 0.78rem; }
+      .analysis-card { padding: 17px 14px; }
+      .q2-chart { gap: 16px; }
+      .q2-chart-row { grid-template-columns: 1fr; gap: 6px; }
+      .q2-city { font-size: 0.82rem; }
+      .q2-bar-line { grid-template-columns: minmax(30px, 1fr) minmax(96px, 112px); gap: 8px; }
+      .q2-value { font-size: 0.74rem; }
       .method { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
       .method-card, .source-card { padding: 21px; }
     }
@@ -503,6 +691,8 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#q1">Q1</a>
+        <a href="#q2">Q2</a>
+        <a href="#q3">Q3</a>
         <a href="#cities">City prices</a>
         <a href="#method">Method</a>
         <a href="#source">Source</a>
@@ -535,6 +725,79 @@
         <p class="q1-chart-caption">Median sale price by city and state. All cities use the same inclusive price range from $10,000 to $5,000,000.</p>
         <div class="q1-chart" id="q1-chart" role="list" aria-label="Horizontal bar chart of median sale prices for every city"></div>
         <p class="q1-load-state" id="q1-load-state" role="status">Loading sale records...</p>
+      </div>
+    </section>
+
+    <section class="content shell analysis-section" id="q2" aria-labelledby="q2-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Question 2</p>
+          <h2 id="q2-heading">Q2: Mean versus median sale price</h2>
+          <p class="analysis-answer" id="q2-answer" role="status">Calculating city means and medians...</p>
+          <p class="analysis-evidence" id="q2-evidence"></p>
+        </div>
+        <span class="result-count" id="q2-result-count">Loading all sale records...</span>
+      </div>
+      <div class="analysis-card">
+        <p class="analysis-chart-title">Mean and median sale price by city and state</p>
+        <div class="chart-legend" aria-label="Chart legend">
+          <span class="legend-item"><span class="legend-swatch" aria-hidden="true"></span>Mean sale price</span>
+          <span class="legend-item"><span class="legend-swatch median" aria-hidden="true"></span>Median sale price</span>
+        </div>
+        <div class="q2-chart" id="q2-chart" role="list" aria-label="Grouped bar chart of mean and median sale prices for every city"></div>
+      </div>
+      <div class="analysis-table-wrap">
+        <table class="analysis-table">
+          <caption>Mean, median, and percentage gap for every city using all sale prices.</caption>
+          <thead>
+            <tr>
+              <th scope="col">City</th>
+              <th scope="col">State</th>
+              <th class="number-cell" scope="col">Mean sale price</th>
+              <th class="number-cell" scope="col">Median sale price</th>
+              <th class="number-cell" scope="col">Gap</th>
+            </tr>
+          </thead>
+          <tbody id="q2-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content shell analysis-section" id="q3" aria-labelledby="q3-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Question 3</p>
+          <h2 id="q3-heading">Q3: Changes in city rankings</h2>
+          <p class="analysis-answer" id="q3-answer" role="status">Calculating city rankings...</p>
+          <p class="analysis-evidence" id="q3-context"></p>
+        </div>
+        <span class="result-count" id="q3-result-count">Loading rankings...</span>
+      </div>
+      <div class="analysis-card">
+        <p class="analysis-chart-title">City rank by mean sale price</p>
+        <div class="chart-legend" aria-label="Chart legend">
+          <span class="legend-item"><span class="legend-swatch unchanged" aria-hidden="true"></span>Same rank</span>
+          <span class="legend-item"><span class="legend-swatch changed" aria-hidden="true"></span>Changed rank</span>
+        </div>
+        <div class="q3-chart-wrap">
+          <svg class="q3-chart" id="q3-chart" role="img" aria-label="Slope chart comparing city rankings using all sale prices and prices from $10,000 to $5,000,000"></svg>
+        </div>
+        <p class="q3-load-state" id="q3-load-state" role="status">Loading rankings...</p>
+      </div>
+      <div class="analysis-table-wrap">
+        <table class="analysis-table">
+          <caption>Cities that change mean sale price rank under the inclusive price range, and their direction of movement.</caption>
+          <thead>
+            <tr>
+              <th scope="col">City</th>
+              <th scope="col">All-price rank</th>
+              <th scope="col">Filtered rank</th>
+              <th scope="col">Direction</th>
+              <th class="number-cell" scope="col">Positions</th>
+            </tr>
+          </thead>
+          <tbody id="q3-rows"></tbody>
+        </table>
       </div>
     </section>
 
@@ -620,12 +883,35 @@
       currency: "USD",
       maximumFractionDigits: 0
     });
+    const preciseCurrency = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
     const countFormat = new Intl.NumberFormat("en-US");
+    const precisePercentFormat = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 8,
+      maximumFractionDigits: 8
+    });
+    const minimumValidPrice = 10000;
+    const maximumValidPrice = 5000000;
     const rowsElement = document.getElementById("city-rows");
     const q1Answer = document.getElementById("q1-answer");
     const q1Chart = document.getElementById("q1-chart");
     const q1ResultCount = document.getElementById("q1-result-count");
     const q1LoadState = document.getElementById("q1-load-state");
+    const q2Answer = document.getElementById("q2-answer");
+    const q2Evidence = document.getElementById("q2-evidence");
+    const q2ResultCount = document.getElementById("q2-result-count");
+    const q2Chart = document.getElementById("q2-chart");
+    const q2Rows = document.getElementById("q2-rows");
+    const q3Answer = document.getElementById("q3-answer");
+    const q3Context = document.getElementById("q3-context");
+    const q3ResultCount = document.getElementById("q3-result-count");
+    const q3Chart = document.getElementById("q3-chart");
+    const q3Rows = document.getElementById("q3-rows");
+    const q3LoadState = document.getElementById("q3-load-state");
     const searchElement = document.getElementById("city-search");
     const sortElement = document.getElementById("sort-order");
     const resultCount = document.getElementById("result-count");
@@ -678,6 +964,37 @@
       const middle = Math.floor(values.length / 2);
       if (values.length % 2 === 1) return values[middle];
       return (values[middle - 1] + values[middle]) / 2;
+    }
+
+    function compareRationals(firstNumerator, firstDenominator, secondNumerator, secondDenominator) {
+      const first = BigInt(firstNumerator) * BigInt(secondDenominator);
+      const second = BigInt(secondNumerator) * BigInt(firstDenominator);
+      return first === second ? 0 : first > second ? 1 : -1;
+    }
+
+    function rankCities(cityStats, prefix) {
+      const sumKey = `${prefix}Sum`;
+      const countKey = `${prefix}Count`;
+      const ranked = [...cityStats].sort((a, b) =>
+        -compareRationals(a[sumKey], a[countKey], b[sumKey], b[countKey]) ||
+        a.city.localeCompare(b.city) ||
+        a.state.localeCompare(b.state)
+      );
+      const ranks = new Map();
+      let currentRank = 0;
+      let previous = null;
+
+      ranked.forEach((city, index) => {
+        if (!previous || compareRationals(
+          city[sumKey], city[countKey], previous[sumKey], previous[countKey]
+        ) !== 0) {
+          currentRank = index + 1;
+        }
+        ranks.set(city, currentRank);
+        previous = city;
+      });
+
+      return { ranked, ranks };
     }
 
     function summarizeCities(records, cityIndex, stateIndex, priceIndex) {
@@ -754,6 +1071,322 @@
       }
     }
 
+    function summarizeAllCities(records, cityIndex, stateIndex, priceIndex) {
+      const grouped = new Map();
+      let allSales = 0;
+      let validSales = 0;
+
+      for (const record of records) {
+        const priceText = record[priceIndex] || "";
+        if (priceText.trim() === "") continue;
+        const price = Number(priceText);
+        const city = record[cityIndex];
+        const state = record[stateIndex];
+        if (!Number.isFinite(price) || !city || !state) continue;
+
+        const key = `${city}\u0000${state}`;
+        if (!grouped.has(key)) grouped.set(key, { city, state, prices: [], validPrices: [] });
+        const group = grouped.get(key);
+        group.prices.push(price);
+        allSales += 1;
+        if (price >= minimumValidPrice && price <= maximumValidPrice) {
+          group.validPrices.push(price);
+          validSales += 1;
+        }
+      }
+
+      const summaries = Array.from(grouped.values(), (group) => {
+        const total = group.prices.reduce((sum, price) => sum + price, 0);
+        group.prices.sort((a, b) => a - b);
+        group.validPrices.sort((a, b) => a - b);
+        const priceCount = group.prices.length;
+        const validPriceSum = group.validPrices.reduce((sum, price) => sum + price, 0);
+        const validPriceCount = group.validPrices.length;
+        const medianTwice = priceCount % 2 === 0
+          ? group.prices[priceCount / 2 - 1] + group.prices[priceCount / 2]
+          : group.prices[Math.floor(priceCount / 2)] * 2;
+        const gapNumerator = 2 * total - medianTwice * priceCount;
+        const gapDenominator = medianTwice * priceCount;
+        const average = total / priceCount;
+        const cityMedian = median(group.prices);
+        return {
+          city: group.city,
+          state: group.state,
+          prices: group.prices,
+          validPrices: group.validPrices,
+          priceSum: total,
+          priceCount,
+          mean: average,
+          median: cityMedian,
+          gapNumerator,
+          gapDenominator,
+          gap: gapDenominator === 0 ? NaN : (gapNumerator / gapDenominator) * 100,
+          validSum: validPriceSum,
+          validCount: validPriceCount,
+          validMean: validPriceCount ? validPriceSum / validPriceCount : null
+        };
+      });
+
+      return { cities: summaries, allSales, validSales };
+    }
+
+    function makeTableCell(text, className = "") {
+      const cell = document.createElement("td");
+      if (className) cell.className = className;
+      cell.textContent = text;
+      return cell;
+    }
+
+    function renderQ2(cityStats, allSales) {
+      let leaders = [];
+      for (const city of cityStats) {
+        const comparison = leaders.length === 0
+          ? 1
+          : compareRationals(
+            city.gapNumerator,
+            city.gapDenominator,
+            leaders[0].gapNumerator,
+            leaders[0].gapDenominator
+          );
+        if (comparison > 0) leaders = [city];
+        else if (comparison === 0) leaders.push(city);
+      }
+      const largestGap = leaders[0].gap;
+      const leader = leaders[0];
+      const leaderResults = leaders.map((city) =>
+        `${city.city}, ${city.state} (mean ${preciseCurrency.format(city.mean)}; median ${preciseCurrency.format(city.median)})`
+      );
+      if (leaders.length === 1) {
+        q2Answer.textContent = `${leaderResults[0]} has the largest percentage gap at ${precisePercentFormat.format(largestGap)}%.`;
+      } else {
+        const joinedLeaders = `${leaderResults.slice(0, -1).join(", ")} and ${leaderResults.at(-1)}`;
+        q2Answer.textContent = `${joinedLeaders} tie for the largest percentage gap at ${precisePercentFormat.format(largestGap)}%.`;
+      }
+
+      const evidence = leaders.map((city) => {
+        const highOutliers = city.prices.filter((price) => price > maximumValidPrice);
+        const lowOutliers = city.prices.filter((price) => price < minimumValidPrice);
+        if (highOutliers.length > 0 && city.mean > city.median) {
+          return `${city.city}, ${city.state} has ${countFormat.format(highOutliers.length)} sales above ${currency.format(maximumValidPrice)}, reaching ${currency.format(Math.max(...highOutliers))}`;
+        }
+        if (lowOutliers.length > 0 && city.mean < city.median) {
+          return `${city.city}, ${city.state} has ${countFormat.format(lowOutliers.length)} sales below ${currency.format(minimumValidPrice)}, down to ${currency.format(Math.min(...lowOutliers))}`;
+        }
+        return `${city.city}, ${city.state} has an asymmetric sale-price distribution`;
+      });
+      q2Evidence.textContent = `The gap is supported by this tail evidence: ${evidence.join("; ")}. Q2 includes all ${countFormat.format(allSales)} recorded prices without a price-range rule.`;
+      q2ResultCount.textContent = `${cityStats.length} cities · ${countFormat.format(allSales)} sales included`;
+
+      q2Chart.replaceChildren();
+      const chartCities = [...cityStats].sort((a, b) =>
+        -compareRationals(a.priceSum, a.priceCount, b.priceSum, b.priceCount) ||
+        a.city.localeCompare(b.city) ||
+        a.state.localeCompare(b.state)
+      );
+      const highestMean = Math.max(...chartCities.map((city) => city.mean));
+      for (const city of chartCities) {
+        const row = document.createElement("div");
+        const label = document.createElement("span");
+        const series = document.createElement("div");
+        row.className = "q2-chart-row";
+        row.setAttribute("role", "listitem");
+        label.className = "q2-city";
+        label.textContent = `${city.city}, ${city.state}`;
+        series.className = "q2-series";
+
+        for (const item of [
+          { value: city.mean, kind: "mean" },
+          { value: city.median, kind: "median" }
+        ]) {
+          const line = document.createElement("div");
+          const track = document.createElement("div");
+          const bar = document.createElement("div");
+          const value = document.createElement("span");
+          line.className = "q2-bar-line";
+          track.className = "q2-bar-track";
+          track.setAttribute("aria-hidden", "true");
+          bar.className = `q2-bar${item.kind === "median" ? " median" : ""}`;
+          bar.style.width = `${(item.value / highestMean) * 100}%`;
+          track.append(bar);
+          value.className = "q2-value";
+          value.textContent = preciseCurrency.format(item.value);
+          line.append(track, value);
+          series.append(line);
+        }
+        row.append(label, series);
+        q2Chart.append(row);
+      }
+
+      q2Rows.replaceChildren();
+      const tableCities = [...cityStats].sort((a, b) =>
+        a.city.localeCompare(b.city) || a.state.localeCompare(b.state)
+      );
+      for (const city of tableCities) {
+        const row = document.createElement("tr");
+        row.append(
+          makeTableCell(city.city),
+          makeTableCell(city.state),
+          makeTableCell(preciseCurrency.format(city.mean), "number-cell"),
+          makeTableCell(preciseCurrency.format(city.median), "number-cell"),
+          makeTableCell(`${precisePercentFormat.format(city.gap)}%`, "number-cell")
+        );
+        q2Rows.append(row);
+      }
+    }
+
+    function ordinal(rank) {
+      const remainder = rank % 100;
+      if (remainder >= 11 && remainder <= 13) return `${rank}th`;
+      if (rank % 10 === 1) return `${rank}st`;
+      if (rank % 10 === 2) return `${rank}nd`;
+      if (rank % 10 === 3) return `${rank}rd`;
+      return `${rank}th`;
+    }
+
+    function renderQ3(cityStats, allSales, validSales) {
+      const { ranked: allRanked, ranks: allRanks } = rankCities(cityStats, "price");
+      const { ranked: filteredRanked, ranks: filteredRanks } = rankCities(cityStats, "valid");
+      const movements = cityStats
+        .map((city) => {
+          const allRank = allRanks.get(city);
+          const filteredRank = filteredRanks.get(city);
+          const difference = allRank - filteredRank;
+          return {
+            city,
+            allRank,
+            filteredRank,
+            direction: difference > 0 ? "Up" : "Down",
+            positions: Math.abs(difference)
+          };
+        })
+        .filter((movement) => movement.positions > 0)
+        .sort((a, b) =>
+          a.allRank - b.allRank ||
+          a.city.city.localeCompare(b.city.city) ||
+          a.city.state.localeCompare(b.city.state)
+        );
+
+      if (movements.length === 0) {
+        q3Answer.textContent = `No city changes rank across the two price rules.`;
+      } else {
+        const descriptions = movements.map((movement) =>
+          `${movement.city.city}, ${movement.city.state} moves from ${ordinal(movement.allRank)} to ${ordinal(movement.filteredRank)} (${movement.direction.toLowerCase()} ${movement.positions})`
+        );
+        q3Answer.textContent = `${movements.length} of ${cityStats.length} cities change rank: ${descriptions.join("; ")}.`;
+      }
+      q3Context.textContent = `Rank 1 is the highest mean. Compare all ${countFormat.format(allSales)} sales with the ${countFormat.format(validSales)} sales priced from ${currency.format(minimumValidPrice)} to ${currency.format(maximumValidPrice)}, inclusive. Cities with equal means share a competition rank (for example, 1, 1, 3); alphabetical order is used only to display tied cities.`;
+      q3ResultCount.textContent = `${movements.length} cities changed rank`;
+      q3LoadState.hidden = true;
+
+      const namespace = "http://www.w3.org/2000/svg";
+      const createSvg = (name, attributes, text = "") => {
+        const element = document.createElementNS(namespace, name);
+        for (const [attribute, value] of Object.entries(attributes)) element.setAttribute(attribute, value);
+        if (text) element.textContent = text;
+        return element;
+      };
+      const chartWidth = 960;
+      const top = 58;
+      const getLabelOffsets = (ranked, ranks) => {
+        const groups = new Map();
+        for (const city of ranked) {
+          const rank = ranks.get(city);
+          if (!groups.has(rank)) groups.set(rank, []);
+          groups.get(rank).push(city);
+        }
+        const offsets = new Map();
+        let largestGroup = 1;
+        for (const group of groups.values()) {
+          largestGroup = Math.max(largestGroup, group.length);
+          group.forEach((city, index) => {
+            offsets.set(city, (index - (group.length - 1) / 2) * 14);
+          });
+        }
+        return { offsets, largestGroup };
+      };
+      const allLabelOffsets = getLabelOffsets(allRanked, allRanks);
+      const filteredLabelOffsets = getLabelOffsets(filteredRanked, filteredRanks);
+      const rowHeight = Math.max(
+        32,
+        Math.max(allLabelOffsets.largestGroup, filteredLabelOffsets.largestGroup) * 14 + 4
+      );
+      const maximumRank = Math.max(0, ...allRanks.values(), ...filteredRanks.values());
+      const chartHeight = top + Math.max(0, maximumRank - 1) * rowHeight + rowHeight + 4;
+      const leftX = 250;
+      const rightX = 705;
+      const yForRank = (rank) => top + (rank - 1) * rowHeight;
+      q3Chart.setAttribute("viewBox", `0 0 ${chartWidth} ${chartHeight}`);
+      q3Chart.replaceChildren();
+      q3Chart.append(
+        createSvg("text", { x: leftX, y: 25, class: "q3-axis-label" }, "All sale prices"),
+        createSvg("text", { x: rightX, y: 25, class: "q3-axis-label" }, "$10,000–$5,000,000")
+      );
+      for (let rank = 1; rank <= maximumRank; rank += 1) {
+        const y = yForRank(rank);
+        q3Chart.append(createSvg("line", {
+          x1: 238, y1: y, x2: 718, y2: y, class: "q3-guide"
+        }));
+      }
+      for (const city of allRanked) {
+        const allRank = allRanks.get(city);
+        const filteredRank = filteredRanks.get(city);
+        const changed = allRank !== filteredRank;
+        const classSuffix = changed ? " changed" : "";
+        const y1 = yForRank(allRank);
+        const y2 = yForRank(filteredRank);
+        const labelY1 = y1 + allLabelOffsets.offsets.get(city);
+        const labelY2 = y2 + filteredLabelOffsets.offsets.get(city);
+        q3Chart.append(
+          createSvg("line", {
+            x1: leftX, y1, x2: rightX, y2, class: `q3-slope${classSuffix}`
+          }),
+          createSvg("circle", {
+            cx: leftX, cy: y1, r: 4, class: `q3-point${classSuffix}`
+          }),
+          createSvg("circle", {
+            cx: rightX, cy: y2, r: 4, class: `q3-point${classSuffix}`
+          }),
+          createSvg("text", {
+            x: 8, y: labelY1 + 4, class: `q3-city-label${classSuffix}`
+          }, `${allRank}. ${city.city}, ${city.state}`),
+          createSvg("text", {
+            x: 730, y: labelY2 + 4, class: `q3-city-label${classSuffix}`
+          }, `${filteredRank}. ${city.city}, ${city.state}`)
+        );
+        if (labelY1 !== y1) {
+          q3Chart.append(createSvg("line", {
+            x1: 238, y1, x2: 246, y2: labelY1, class: "q3-label-leader"
+          }));
+        }
+        if (labelY2 !== y2) {
+          q3Chart.append(createSvg("line", {
+            x1: 709, y1: y2, x2: 721, y2: labelY2, class: "q3-label-leader"
+          }));
+        }
+      }
+
+      q3Rows.replaceChildren();
+      if (movements.length === 0) {
+        const row = document.createElement("tr");
+        const cell = makeTableCell("No city changes rank.");
+        cell.colSpan = 5;
+        row.append(cell);
+        q3Rows.append(row);
+      } else {
+        for (const movement of movements) {
+          const row = document.createElement("tr");
+          row.append(
+            makeTableCell(`${movement.city.city}, ${movement.city.state}`),
+            makeTableCell(String(movement.allRank), "number-cell"),
+            makeTableCell(String(movement.filteredRank), "number-cell"),
+            makeTableCell(movement.direction),
+            makeTableCell(String(movement.positions), "number-cell")
+          );
+          q3Rows.append(row);
+        }
+      }
+    }
+
     function getSortedCities() {
       const query = searchElement.value.trim().toLocaleLowerCase();
       const filtered = cities.filter((city) =>
@@ -826,6 +1459,10 @@
         renderQ1(q1Summary.includedSales);
         q1LoadState.hidden = true;
 
+        const allCitySummary = summarizeAllCities(records, cityIndex, stateIndex, priceIndex);
+        renderQ2(allCitySummary.cities, allCitySummary.allSales);
+        renderQ3(allCitySummary.cities, allCitySummary.allSales, allCitySummary.validSales);
+
         cities = summarizeCities(records, cityIndex, stateIndex, priceIndex).cities;
 
         render();
@@ -840,6 +1477,14 @@
         q1ResultCount.textContent = "Results unavailable";
         q1LoadState.textContent = "Sale data could not be loaded. Please try again later.";
         q1LoadState.setAttribute("role", "alert");
+        q2Answer.textContent = "Mean and median sale prices could not be calculated.";
+        q2Evidence.textContent = "Sale data could not be loaded. Please try again later.";
+        q2ResultCount.textContent = "Results unavailable";
+        q3Answer.textContent = "City rankings could not be calculated.";
+        q3Context.textContent = "Sale data could not be loaded. Please try again later.";
+        q3ResultCount.textContent = "Results unavailable";
+        q3LoadState.textContent = "Sale data could not be loaded. Please try again later.";
+        q3LoadState.setAttribute("role", "alert");
       }
     }
 

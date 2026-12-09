@@ -93,3 +93,75 @@ The original dataset files remain unchanged.
 Stop the local server after testing and provide a summary of the results."
 - **Agent produced:** Tested the dashboard using a localhost-only server and headless Chrome, then stopped the server.
 - **Checked or changed:** Compared all 18 displayed city medians with independent CSV calculations and confirmed Davis, CA at $889,000. Tested both inclusive price boundaries, excluded and missing prices, tied leaders, royal-blue highlighting, and the independent city search. No JavaScript or browser console errors appeared, and all five dataset files matched their Git versions.
+
+## 2026-12-09: Add Q2 mean/median and Q3 ranking comparisons
+
+- **Asked:** "Read AGENTS.md, docs/data_description_sheet.md, and the existing index.html before making any changes. Work from the latest main branch.
+
+Preserve the completed Q1 section and implement Q2 and Q3.
+
+Q2: Mean versus median sale price
+
+Use all rows without applying the $10,000–$5,000,000 price rule.
+
+Calculate the mean and median sale price for every city, grouping by city and state together.
+
+Calculate the percentage gap using ((mean - median) / median) × 100.
+
+Identify the city with the largest percentage gap and report all ties.
+
+Provide a written answer containing exact numerical results.
+
+Explain in one or two sentences what causes the largest gap, using evidence from the dataset.
+
+Create a grouped bar chart showing the mean and median sale prices of every city.  Q3: Changes in city rankings
+
+Rank every city by mean sale price using all rows.
+
+Rank every city again using only sale prices between $10,000 and $5,000,000, inclusive.
+
+Rank 1 represents the highest mean sale price.
+
+Identify every city that changes rank, the direction of the change, and how many positions it moves.
+
+Provide a written answer containing exact results.
+
+Create a slope chart comparing the two rankings.
+
+Additional requirements
+
+Clearly label the sections Q2 and Q3.
+
+Q1, Q2, and Q3 must remain unchanged when website filters are applied.
+
+Calculate all results directly from the dataset rather than hardcoding answers.
+
+Match the existing website's typography, colors, and layout.
+
+Include chart titles, labels, and properly formatted numbers.
+
+Preserve all five original dataset files.
+
+Independently verify the calculations for all three questions.
+
+Test the website for JavaScript errors.
+
+Use 127.0.0.1 rather than 0.0.0.0 for local browser testing.
+
+Update AGENT_LOG.md.
+
+Explain your plan before implementing changes.
+
+Do not automatically merge changes into main."
+- **Agent produced:** Added filter-independent Q2 mean/median results and grouped bars, plus Q3 mean-price ranking comparisons, a slope chart, and an exact list of rank movements. Q1's calculations and presentation remain intact.
+- **Checked or changed:** Confirmed the repository was clean on the fetched latest `main` before editing. Independently recomputed all Q1 medians, Q2 means/medians/gaps, and Q3 rankings from the CSV using Python `Decimal`; matched the displayed 18-city results, including Davis, CA at $889,000 for Q1; Athens, GA at a 32.80456645% gap (mean $491,376.90, median $370,000) for Q2; and Athens down 2, Madison up 1, and State College up 1 for Q3. The dataset shows four Athens sales above $5,000,000, including $81,510,000, explaining its elevated mean. Tested search and sort and confirmed all Q1–Q3 content remains unchanged; the city table responds independently. The 127.0.0.1 browser test returned zero console errors or warnings. Verified all five dataset files are unchanged; local server stopped and changes were not merged.
+
+## 2026-12-09: Verify tie handling and missing prices
+
+- **Asked:** "Before creating a pull request, verify that Q2 and Q3 correctly handle all ties according to the assignment requirements. Do not use alphabetical order to assign different ranks to cities with identical mean sale prices. Alphabetical order may be used for display purposes only.
+
+Confirm that missing sale prices are not treated as zero, all written answers match their charts, and all five original dataset files remain unchanged.
+
+If any corrections are necessary, implement and test them. Update AGENT_LOG.md and provide a final verification summary. Do not automatically merge changes."
+- **Agent produced:** Replaced alphabetical tie-breaking ranks with exact-rational mean comparisons and shared competition ranks; kept alphabetical ordering only for display. Q2 now compares percentage gaps exactly and lists every tied leader with each leader's mean and median. Tied chart labels are offset for legibility, and blank prices are skipped before numeric conversion.
+- **Checked or changed:** Exact `Fraction` calculations over the CSV found zero missing sale prices, no equal city means in either Q3 cohort, a unique Q2 leader (Athens, GA), and a unique Q1 leader (Davis, CA). Browser synthetic cases verified three cities tied for the highest Q2 gap are all reported and their grouped bars match the table; equal Q3 means share rank 2 and the following city receives rank 4; blank sale prices do not count as zero; rank movement text/table/chart agree. On the real CSV, all Q2 chart values matched their table values and Q3 showed 18 cities with the expected three changes. Search and sort left all Q1–Q3 sections unchanged. JavaScript console had zero errors or warnings; all five original dataset files still match `HEAD`. The 127.0.0.1 server was stopped; no pull request or merge was made.
