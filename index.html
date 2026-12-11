@@ -1325,6 +1325,27 @@
     .source-card a:hover { background: #5a7fe8; }
     .source-card a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
+    .insights-card + .insights-card { margin-top: 20px; }
+    .insights-card h3 { margin-top: 0; color: var(--navy); }
+    .insights-reflection p { max-width: 80ch; }
+    .insights-source { color: var(--royal-dark); font-weight: 700; }
+    .insights-chart { display: grid; gap: 14px; margin-top: 16px; }
+    .insights-chart-row {
+      display: grid;
+      grid-template-columns: minmax(190px, 250px) minmax(0, 1fr) minmax(125px, 150px);
+      align-items: center;
+      gap: 14px;
+      font-size: 0.86rem;
+    }
+    .insights-chart-label { color: var(--navy); font-weight: 700; }
+    .insights-chart-track { height: 12px; border-radius: 99px; background: #e2e8f0; }
+    .insights-chart-bar { height: 100%; min-width: 2px; border-radius: inherit; background: var(--slate); }
+    .insights-chart-bar.is-cleaned { background: var(--royal); }
+    .insights-chart-value { color: var(--navy); font-weight: 800; text-align: right; white-space: nowrap; }
+    .insights-table { min-width: 1280px; }
+    .insights-table .is-cleaned { color: var(--royal-dark); }
+    .insights-note { color: var(--muted); font-size: 0.9rem; }
+
     footer {
       margin-top: 24px;
       padding: 32px 0 40px;
@@ -1352,6 +1373,8 @@
       .topbar-inner { flex-direction: row; align-items: center; padding-block: 0; }
       nav { flex-wrap: nowrap; gap: 2px; }
       .q8-control input, .q10-control input { min-width: 0; padding-inline: 8px; }
+      .insights-chart-row { grid-template-columns: 1fr auto; gap: 5px 10px; }
+      .insights-chart-track { grid-column: 1 / -1; grid-row: 2; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1380,6 +1403,7 @@
         <a href="#q8">Q8</a>
         <a href="#q9">Q9</a>
         <a href="#q10">Q10</a>
+        <a href="#insights">Insights</a>
         <a href="#method">Methodology</a>
         <a href="#source">Data sources</a>
       </nav>
@@ -1759,6 +1783,53 @@
         <p class="visually-hidden" id="q10-chart-description"></p>
         <p class="q10-load-state" id="q10-load-state" role="status">Loading sale records...</p>
       </div>
+    </section>
+
+    <section class="content shell analysis-section" id="insights" aria-labelledby="insights-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Part 2</p>
+          <h2 id="insights-heading">Insights</h2>
+        </div>
+      </div>
+      <article class="analysis-card insights-card" aria-labelledby="insights-p1-heading">
+        <h3 id="insights-p1-heading">P1: Data Quality Reflection</h3>
+        <div class="insights-reflection" id="insights-reflection" aria-live="polite">
+          <p>Loading property-tax analysis...</p>
+        </div>
+        <p><a class="insights-source" href="docs/data_description_sheet.md#five-things-that-will-bite-you">Source: data description, “Five things that will bite you”</a></p>
+        <h4 class="analysis-chart-title">Property tax burden before and after cleaning</h4>
+        <p class="insights-note">Percentages are total annual taxes divided by total sale prices for the same rows. Before and after use the same inclusive valid-price range.</p>
+        <div class="insights-chart" id="insights-chart" role="list" aria-label="Overall and University of Virginia property tax burdens before and after cleaning"></div>
+        <p class="insights-note">Scroll the table horizontally to see all columns.</p>
+        <div class="analysis-table-wrap" role="region" aria-label="Scrollable property tax comparison by campus area" tabindex="0">
+          <table class="analysis-table insights-table">
+            <caption>Before and after cleaning: qualifying sales, annual taxes, sale prices, and tax burden for every campus area and overall.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Campus area</th>
+                <th scope="col" class="number-cell">Before: sales</th>
+                <th scope="col" class="number-cell">Before: taxes</th>
+                <th scope="col" class="number-cell">Before: sale prices</th>
+                <th scope="col" class="number-cell">Before: burden</th>
+                <th scope="col" class="number-cell">After: sales</th>
+                <th scope="col" class="number-cell">After: taxes</th>
+                <th scope="col" class="number-cell">After: sale prices</th>
+                <th scope="col" class="number-cell">After: burden</th>
+              </tr>
+            </thead>
+            <tbody id="insights-table-rows"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="analysis-card insights-card" aria-labelledby="insights-p2-heading">
+        <h3 id="insights-p2-heading">P2: Coding Agent Reflection</h3>
+        <div class="insights-reflection" id="insights-p2-reflection">
+          <p>Throughout this project, I preferred using GitHub Copilot over using pandas and SQL in Jupyter notebooks because it was more beginner-friendly. As someone with limited coding experience, I appreciated being able to communicate what I wanted in everyday language rather than having to determine the correct coding syntax. While pandas and SQL require a stronger understanding of programming concepts, GitHub Copilot allowed me to focus more on the project's objectives, data analysis, and website design.</p>
+          <p>One of the biggest challenges I experienced was navigating GitHub and learning where everything was located. Understanding how to access repositories, create pull requests, approve changes, and deploy my website took some time. However, as I progressed through the project, I became more comfortable navigating the platform and understanding the website development process.</p>
+          <p>This experience taught me how valuable artificial intelligence can be for individuals who have limited coding experience. GitHub Copilot made coding feel more accessible and allowed me to create a professional, interactive website without extensive programming knowledge. However, I also learned that using AI does not eliminate the need for critical thinking. Reviewing calculations, verifying results, and ensuring that the website met the assignment requirements were still important responsibilities. Overall, I prefer using GitHub Copilot because it makes coding less intimidating while providing opportunities to learn, solve problems, and develop new technical skills.</p>
+        </div>
+      </article>
     </section>
 
     <section class="content shell method-section" aria-label="Methodology and data sources">
@@ -2745,6 +2816,129 @@
       }
     }
 
+    function renderInsights(records, universityIndex, priceIndex, taxIndex, cleanedAreas) {
+      const taxScale = getTaxScale(records, taxIndex);
+      const beforeByCampus = new Map();
+      let nonpositive = 0;
+      let excessive = 0;
+      let outlier = null;
+      for (const record of records) {
+        const university = (record[universityIndex] || "").trim();
+        const priceText = (record[priceIndex] || "").trim();
+        const taxText = (record[taxIndex] || "").trim();
+        const price = priceText ? Number(priceText) : NaN;
+        if (!university || !Number.isSafeInteger(price) ||
+            price < minimumValidPrice || price > maximumValidPrice || !taxText) continue;
+
+        const tax = taxToScaledInteger(taxText, taxScale);
+        const salePrice = BigInt(priceText);
+        if (!beforeByCampus.has(university)) {
+          beforeByCampus.set(university, { sales: 0, tax: 0n, price: 0n });
+        }
+        const group = beforeByCampus.get(university);
+        group.sales += 1;
+        group.tax += tax;
+        group.price += salePrice;
+        if (tax <= 0n) nonpositive += 1;
+        else if (tax * 10n >= salePrice * taxScale) excessive += 1;
+        if (!outlier || tax > outlier.tax) outlier = { university, tax, salePrice };
+      }
+
+      const cleanedByCampus = new Map(cleanedAreas.map((area) => [
+        area.university,
+        { sales: area.sales, tax: area.taxNumerator / 100n, price: area.taxDenominator / taxScale }
+      ]));
+      const empty = () => ({ sales: 0, tax: 0n, price: 0n });
+      const add = (total, group) => {
+        total.sales += group.sales;
+        total.tax += group.tax;
+        total.price += group.price;
+        return total;
+      };
+      const campusNames = [...beforeByCampus.keys()].sort((a, b) => a.localeCompare(b));
+      const beforeOverall = campusNames.reduce((total, name) => add(total, beforeByCampus.get(name)), empty());
+      const afterOverall = campusNames.reduce((total, name) => add(total, cleanedByCampus.get(name) || empty()), empty());
+      const virginia = "University of Virginia";
+      if (!outlier || !beforeOverall.price || !afterOverall.price ||
+          !beforeByCampus.has(virginia) || !cleanedByCampus.has(virginia)) {
+        throw new Error("Insufficient property-tax data for the Insights comparison.");
+      }
+      const burden = (group) => Number(group.tax) / Number(group.price * taxScale) * 100;
+      const money = (scaled) => preciseCurrency.format(Number(scaled) / Number(taxScale));
+      const percent = (group) => group.price ? `${precisePercentFormat.format(burden(group))}%` : "Not available";
+      const excluded = beforeOverall.sales - afterOverall.sales;
+      if (excluded !== nonpositive + excessive) {
+        throw new Error("The Insights tax exclusions do not match the Q6 qualifying rows.");
+      }
+
+      const reflection = document.getElementById("insights-reflection");
+      reflection.replaceChildren();
+      const paragraphs = [
+        `A data-quality issue can change a conclusion even when the arithmetic is correct. The data description warns that some values are impossible on their face, including an annual property tax bill of ${money(outlier.tax)}. In the valid-price data, the largest reported tax is for ${outlier.university} on a ${currency.format(Number(outlier.salePrice))} sale. Including that value makes the total tax burden look much higher, especially for that campus.`,
+        `Before cleaning, I included ${countFormat.format(beforeOverall.sales)} sales with reported annual tax and sale prices from ${currency.format(minimumValidPrice)} through ${currency.format(maximumValidPrice)}, inclusive. The overall burden was ${percent(beforeOverall)}. I then required tax to be greater than zero and strictly less than 10% of the same sale price. This excluded ${countFormat.format(excluded)} records: ${countFormat.format(nonpositive)} with nonpositive tax and ${countFormat.format(excessive)} at or above the 10% threshold. For the remaining ${countFormat.format(afterOverall.sales)} sales, the overall burden was ${percent(afterOverall)}.`,
+        `At the University of Virginia, the burden changed from ${percent(beforeByCampus.get(virginia))} to ${percent(cleanedByCampus.get(virginia))}. Each percentage divides the sum of taxes by the sum of sale prices from the same qualifying records, rather than averaging individual percentages. The comparison shows how a single extreme value can dominate a ratio of sums and why documenting exclusions matters.`,
+        `Cleaning has limits: a threshold can exclude a real observation and does not prove that the remaining values are correct. Annual tax may also refer to a different time from the sale price, so these burdens should be interpreted as descriptive comparisons, not verified tax rates for the sale year.`
+      ];
+      for (const text of paragraphs) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        reflection.append(paragraph);
+      }
+
+      const chart = document.getElementById("insights-chart");
+      chart.replaceChildren();
+      const chartGroups = [
+        ["Overall — Before cleaning", beforeOverall, false],
+        ["Overall — After cleaning", afterOverall, true],
+        [`${virginia} — Before cleaning`, beforeByCampus.get(virginia), false],
+        [`${virginia} — After cleaning`, cleanedByCampus.get(virginia), true]
+      ];
+      const maxBurden = Math.max(...chartGroups.map(([, group]) => burden(group)), 0);
+      for (const [name, group, cleaned] of chartGroups) {
+        const row = document.createElement("div");
+        const label = document.createElement("span");
+        const track = document.createElement("div");
+        const bar = document.createElement("div");
+        const value = document.createElement("span");
+        row.className = "insights-chart-row";
+        row.setAttribute("role", "listitem");
+        label.className = "insights-chart-label";
+        label.textContent = name;
+        track.className = "insights-chart-track";
+        track.setAttribute("aria-hidden", "true");
+        bar.className = `insights-chart-bar${cleaned ? " is-cleaned" : ""}`;
+        bar.style.width = `${maxBurden ? Math.max(0, burden(group)) / maxBurden * 100 : 0}%`;
+        track.append(bar);
+        value.className = "insights-chart-value";
+        value.textContent = percent(group);
+        row.append(label, track, value);
+        chart.append(row);
+      }
+
+      const rows = document.getElementById("insights-table-rows");
+      rows.replaceChildren();
+      for (const [name, before, after] of [
+        ["Overall", beforeOverall, afterOverall],
+        ...campusNames.map((campus) => [campus, beforeByCampus.get(campus), cleanedByCampus.get(campus) || empty()])
+      ]) {
+        const row = document.createElement("tr");
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = name;
+        row.append(heading);
+        for (const [group, cleaned] of [[before, false], [after, true]]) {
+          const className = `number-cell${cleaned ? " is-cleaned" : ""}`;
+          row.append(
+            makeTableCell(countFormat.format(group.sales), className),
+            makeTableCell(money(group.tax), className),
+            makeTableCell(preciseCurrency.format(Number(group.price)), className),
+            makeTableCell(percent(group), className)
+          );
+        }
+        rows.append(row);
+      }
+    }
+
     function summarizeQ7(records, cityIndex, stateIndex, priceIndex, bedsIndex, selectedBedrooms) {
       const grouped = new Map();
       let qualifyingSales = 0;
@@ -3465,6 +3659,14 @@
         renderQ4(campusSummary.q4);
         renderQ5(campusSummary.q5);
         renderQ6(campusSummary.q6);
+        try {
+          renderInsights(records, universityIndex, priceIndex, taxIndex, campusSummary.q6);
+        } catch (error) {
+          console.error("Could not calculate the Insights property-tax analysis:", error);
+          const insightsReflection = document.getElementById("insights-reflection");
+          insightsReflection.textContent = "Property-tax analysis could not be calculated. Please try again later.";
+          insightsReflection.setAttribute("role", "alert");
+        }
 
         if (bedsIndex >= 0) {
           q7Records = records;
@@ -3551,6 +3753,9 @@
         q6Answer.textContent = "Property tax burdens could not be calculated.";
         q6Evidence.textContent = "Sale data could not be loaded. Please try again later.";
         q6ResultCount.textContent = "Results unavailable";
+        const insightsReflection = document.getElementById("insights-reflection");
+        insightsReflection.textContent = "Property-tax analysis could not be calculated. Please try again later.";
+        insightsReflection.setAttribute("role", "alert");
         q7Bedrooms.disabled = true;
         q7Answer.textContent = "Bedroom-count medians could not be calculated.";
         q7ResultCount.textContent = "Results unavailable";
