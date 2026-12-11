@@ -1224,8 +1224,12 @@
     .q8-bar, .q9-month-bar { background: var(--bar); }
     .q2-bar.median, .q4-bar.negative, .q8-bar.is-negative { background: var(--slate); }
     .q1-chart-bar.is-highest, .q7-bar.is-lowest, .q8-bar.is-fastest, .q9-month-bar.is-peak { background: var(--royal); }
+    .q6-bar.is-highest { background: var(--royal); }
+    .q6-bar.is-lowest { background: var(--navy); }
     .q1-chart-value.is-highest, .q7-value.is-lowest, .q7-city.is-lowest,
     .q8-value.is-fastest, .q8-city.is-fastest { color: var(--royal); }
+    .q6-campus.is-highest, .q6-value.is-highest { color: var(--royal); }
+    .q6-campus.is-lowest, .q6-value.is-lowest { color: var(--navy); }
     .bar-track, .q1-chart-track, .q2-bar-track, .q4-diverging-track, .q5-track, .q6-track,
     .q7-track, .q8-track, .q9-month-track { background: #e2e8f0; }
     .legend-swatch { background: var(--bar); }
@@ -1661,19 +1665,19 @@
             <div class="q8-range-slider" id="q8-range-slider">
               <div class="q8-range-track" aria-hidden="true"></div>
               <div class="q8-range-selected" id="q8-range-selected" aria-hidden="true"></div>
-              <button id="q8-min-slider" class="q8-range-thumb" type="button" role="slider" aria-label="Minimum sale price" aria-valuemin="10000" aria-valuemax="5000000" aria-valuenow="10000" aria-valuetext="$10,000" aria-describedby="q8-range-hint"></button>
-              <button id="q8-max-slider" class="q8-range-thumb" type="button" role="slider" aria-label="Maximum sale price" aria-valuemin="10000" aria-valuemax="5000000" aria-valuenow="5000000" aria-valuetext="$5,000,000" aria-describedby="q8-range-hint"></button>
+              <button id="q8-min-slider" class="q8-range-thumb" type="button" role="slider" aria-label="Minimum sale price" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="5000000" aria-valuenow="10000" aria-valuetext="$10,000" aria-describedby="q8-range-hint"></button>
+              <button id="q8-max-slider" class="q8-range-thumb" type="button" role="slider" aria-label="Maximum sale price" aria-orientation="horizontal" aria-valuemin="10000" aria-valuemax="5000000" aria-valuenow="5000000" aria-valuetext="$5,000,000" aria-describedby="q8-range-hint"></button>
             </div>
-            <span class="visually-hidden" id="q8-range-hint">Drag the two slider handles or enter inclusive minimum and maximum prices. Valid sale prices are between $10,000 and $5,000,000.</span>
+            <span class="visually-hidden" id="q8-range-hint">Drag the two slider handles or enter inclusive nonnegative whole-dollar minimum and maximum prices. Custom bounds may exceed $5,000,000, but valid sale prices are between $10,000 and $5,000,000.</span>
           </div>
           <div class="q8-inputs">
             <label class="q8-control" for="q8-min-price">
               <span>Minimum sale price</span>
-              <input id="q8-min-price" type="number" min="10000" max="5000000" step="1" value="10000" inputmode="numeric">
+              <input id="q8-min-price" type="number" min="0" step="1" value="10000" inputmode="numeric">
             </label>
             <label class="q8-control" for="q8-max-price">
               <span>Maximum sale price</span>
-              <input id="q8-max-price" type="number" min="10000" max="5000000" step="1" value="5000000" inputmode="numeric">
+              <input id="q8-max-price" type="number" min="0" step="1" value="5000000" inputmode="numeric">
             </label>
           </div>
         </div>
@@ -1735,7 +1739,7 @@
           </label>
           <label class="q10-control" for="q10-budget">
             <span>Maximum budget</span>
-            <input id="q10-budget" type="number" min="0" max="5000000" step="1" value="5000000" inputmode="numeric" disabled>
+            <input id="q10-budget" type="number" min="0" step="1" value="5000000" inputmode="numeric" disabled>
           </label>
           <label class="q10-control" for="q10-bedrooms">
             <span>Minimum bedrooms</span>
@@ -1746,7 +1750,7 @@
         </div>
         <p class="q10-validation" id="q10-validation" role="alert" hidden></p>
         <p class="analysis-chart-title">Distribution of qualifying homes by straight-line campus distance</p>
-        <p class="analysis-evidence">Qualifying sales use prices from $10,000 through the selected budget (up to $5,000,000), inclusive, and at least the selected bedroom count. A budget below $10,000 yields no qualifying sales. Missing or invalid distances do not count toward the median.</p>
+        <p class="analysis-evidence">Qualifying sales use prices from $10,000 to $5,000,000, inclusive, no greater than the selected nonnegative budget, and at least the selected bedroom count. Budgets above $5,000,000 do not expand the valid-price range; a budget below $10,000 yields no qualifying sales. Missing or invalid distances do not count toward the median.</p>
         <p class="analysis-evidence" id="q10-chart-summary"></p>
         <p class="q10-chart-legend">Vertical line marks the median distance; bars show qualifying homes in each one-mile interval.</p>
         <div class="q10-chart-scroll" role="region" aria-label="Distance distribution chart; scroll horizontally to explore" tabindex="0">
@@ -1771,9 +1775,9 @@
             <li>A city is identified by its city and state together; campus area is identified by the university column.</li>
             <li>Use the median unless a question specifically asks for the mean, and report every tie.</li>
             <li>Missing values stay missing, not zero. Days on market is contract date minus list date, using only rows with both dates; year and month come from sale date.</li>
-            <li>Q4–Q6 use prices from $10,000 to $5,000,000, inclusive. Q4 groups by sale year; Q5 requires both listing dates; Q6 uses available tax_annual_amount values and weights their sum by the corresponding qualifying sale-price sum.</li>
+            <li>Q4 uses sale prices from $10,000 to $5,000,000, inclusive, grouped by sale year. Q5 uses every sale with both list_date and contract_date, regardless of sale price. Q6 uses valid sale prices from $10,000 to $5,000,000, inclusive, and includes only rows where tax_annual_amount is greater than zero and strictly less than 10% of that sale price; both sums use those same rows.</li>
             <li>Q7 matches the selected integer bedroom count exactly, uses the inclusive valid sale-price range, and omits missing or invalid bedroom, city, state, and price values.</li>
-            <li>Q8 also uses the inclusive valid-price range, constrained by its selected price bounds, and requires both list_date and contract_date. Q9 counts all rows with sale_date for the selected city and year, without a price restriction. Q10 uses the selected campus, maximum valid-price budget, and minimum bedroom count; it reports matching sales separately from rows with a valid miles_to_campus value.</li>
+            <li>Q8 requires both list_date and contract_date and applies the visitor's inclusive price bounds within the underlying valid-price range of $10,000 to $5,000,000; custom bounds may be any nonnegative whole-dollar amounts. Q9 counts all rows with sale_date for the selected city and year, without a price restriction. Q10 applies the selected campus, nonnegative maximum budget, and minimum bedroom count while retaining the $10,000 to $5,000,000 inclusive valid-price range; it reports matching sales separately from rows with a valid miles_to_campus value.</li>
             <li>Keep sales with repeated street addresses. Use listing_id as the unique sale identifier.</li>
           </ul>
         </article>
@@ -2135,12 +2139,14 @@
       const leaderResults = leaders.map((city) =>
         `${city.city}, ${city.state} (mean ${preciseCurrency.format(city.mean)}; median ${preciseCurrency.format(city.median)})`
       );
-      if (leaders.length === 1) {
-        q2Answer.textContent = `${leaderResults[0]} has the largest percentage gap at ${precisePercentFormat.format(largestGap)}%.`;
-      } else {
-        const joinedLeaders = `${leaderResults.slice(0, -1).join(", ")} and ${leaderResults.at(-1)}`;
-        q2Answer.textContent = `${joinedLeaders} tie for the largest percentage gap at ${precisePercentFormat.format(largestGap)}%.`;
-      }
+      const joinedLeaders = leaders.length === 1
+        ? leaderResults[0]
+        : `${leaderResults.slice(0, -1).join(", ")} and ${leaderResults.at(-1)}`;
+      const leaderHighOutliers = leader.prices.filter((price) => price > maximumValidPrice);
+      const cause = leaderHighOutliers.length > 0 && leader.mean > leader.median
+        ? `${leader.city}, ${leader.state}'s ${countFormat.format(leaderHighOutliers.length)} sales above ${currency.format(maximumValidPrice)}, reaching ${currency.format(Math.max(...leaderHighOutliers))}, pull its mean above its median.`
+        : `${leader.city}, ${leader.state}'s sale-price distribution pulls its mean away from its median.`;
+      q2Answer.textContent = `${joinedLeaders} ${leaders.length === 1 ? "has" : "tie for"} the largest percentage gap at ${precisePercentFormat.format(largestGap)}%. ${cause}`;
 
       const evidence = leaders.map((city) => {
         const highOutliers = city.prices.filter((price) => price > maximumValidPrice);
@@ -2430,12 +2436,7 @@
       const taxScale = getTaxScale(records, taxIndex);
       const grouped = new Map();
       for (const record of records) {
-        const priceText = (record[priceIndex] || "").trim();
-        if (!priceText) continue;
-        const price = Number(priceText);
-        if (!Number.isFinite(price) || price < minimumValidPrice || price > maximumValidPrice) continue;
-
-        const university = record[universityIndex];
+        const university = (record[universityIndex] || "").trim();
         if (!university) continue;
         if (!grouped.has(university)) {
           grouped.set(university, {
@@ -2449,12 +2450,20 @@
         }
         const group = grouped.get(university);
 
-        const saleDate = (record[saleDateIndex] || "").trim();
-        if (saleDate) {
-          const saleTimestamp = parseIsoDate(saleDate, "sale_date");
-          const saleYear = new Date(saleTimestamp).getUTCFullYear();
-          if (saleYear === 2024 || saleYear === 2025) {
-            group.pricesByYear[saleYear].push(price);
+        const priceText = (record[priceIndex] || "").trim();
+        const price = priceText ? Number(priceText) : NaN;
+        const validPrice = Number.isSafeInteger(price) &&
+          price >= minimumValidPrice &&
+          price <= maximumValidPrice;
+
+        if (validPrice) {
+          const saleDate = (record[saleDateIndex] || "").trim();
+          if (saleDate) {
+            const saleTimestamp = parseIsoDate(saleDate, "sale_date");
+            const saleYear = new Date(saleTimestamp).getUTCFullYear();
+            if (saleYear === 2024 || saleYear === 2025) {
+              group.pricesByYear[saleYear].push(price);
+            }
           }
         }
 
@@ -2467,10 +2476,14 @@
         }
 
         const taxText = (record[taxIndex] || "").trim();
-        if (taxText) {
-          group.taxSumScaled += taxToScaledInteger(taxText, taxScale);
-          group.salePriceSum += BigInt(priceText);
-          group.taxSales += 1;
+        if (validPrice && taxText) {
+          const taxScaled = taxToScaledInteger(taxText, taxScale);
+          const salePrice = BigInt(priceText);
+          if (taxScaled > 0n && taxScaled * 10n < salePrice * taxScale) {
+            group.taxSumScaled += taxScaled;
+            group.salePriceSum += salePrice;
+            group.taxSales += 1;
+          }
         }
       }
 
@@ -2625,7 +2638,7 @@
         `${area.university} (${daysFormat.format(area.medianDays)} days; ${countFormat.format(area.sales)} sales)`
       ).join("; ");
       q5Answer.textContent = `Fastest-selling: ${describe(fastest)}. Slowest-selling: ${describe(slowest)}.`;
-      q5Evidence.textContent = `Counts include only qualifying-price sales with both list_date and contract_date; missing dates are excluded, not treated as zero.`;
+      q5Evidence.textContent = `Counts include every row with both list_date and contract_date, regardless of sale price. Missing dates are excluded, not treated as zero.`;
       q5ResultCount.textContent = `${areas.length} campus areas · ${countFormat.format(areas.reduce((total, area) => total + area.sales, 0))} dated sales`;
 
       q5Chart.replaceChildren();
@@ -2684,8 +2697,9 @@
         compareRationals(area.taxNumerator, area.taxDenominator, lowest.taxNumerator, lowest.taxDenominator) === 0
       );
       q6Answer.textContent = `Highest burden: ${highestAreas.map((area) => `${area.university} (${precisePercentFormat.format(area.burden)}%)`).join("; ")}. Lowest burden: ${lowestAreas.map((area) => `${area.university} (${precisePercentFormat.format(area.burden)}%)`).join("; ")}.`;
-      q6Evidence.textContent = `Weighted as (sum of available annual taxes ÷ sum of corresponding qualifying sale prices) × 100, using ${countFormat.format(areas.reduce((total, area) => total + area.sales, 0))} sales with both a qualifying price and a reported tax. The data description notes one $1,000,000,000 annual tax value; it is included as reported. Percentages are shown to 8 decimal places.`;
-      q6ResultCount.textContent = `${areas.length} campus areas · ${countFormat.format(areas.reduce((total, area) => total + area.sales, 0))} sales with reported tax`;
+      const includedSales = areas.reduce((total, area) => total + area.sales, 0);
+      q6Evidence.textContent = `Weighted as (sum of annual taxes ÷ sum of corresponding sale prices) × 100, using ${countFormat.format(includedSales)} rows with prices from ${currency.format(minimumValidPrice)} to ${currency.format(maximumValidPrice)}, inclusive, and annual tax greater than zero and strictly below 10% of that same sale price. Both sums use exactly these rows. Percentages are shown to 8 decimal places.`;
+      q6ResultCount.textContent = `${areas.length} campus areas · ${countFormat.format(includedSales)} qualifying sales`;
 
       q6Chart.replaceChildren();
       const maxBurden = Math.max(...areas.map((area) => area.burden)) || 1;
@@ -2700,14 +2714,16 @@
         const value = document.createElement("span");
         row.className = "q6-chart-row";
         row.setAttribute("role", "listitem");
-        label.className = "q6-campus";
+        const isHighest = highestAreas.includes(area);
+        const isLowest = lowestAreas.includes(area);
+        label.className = `q6-campus${isHighest ? " is-highest" : ""}${isLowest ? " is-lowest" : ""}`;
         label.textContent = area.university;
         track.className = "q6-track";
         track.setAttribute("aria-hidden", "true");
-        bar.className = "q6-bar";
+        bar.className = `q6-bar${isHighest ? " is-highest" : ""}${isLowest ? " is-lowest" : ""}`;
         bar.style.width = `${(area.burden / maxBurden) * 100}%`;
         track.append(bar);
-        value.className = "q6-value";
+        value.className = `q6-value${isHighest ? " is-highest" : ""}${isLowest ? " is-lowest" : ""}`;
         value.textContent = `${precisePercentFormat.format(area.burden)}%`;
         row.append(label, track, value);
         q6Chart.append(row);
@@ -2851,19 +2867,22 @@
     }
 
     function updateQ8SliderTrack(minimum, maximum) {
-      const range = maximumValidPrice - minimumValidPrice;
-      const left = ((minimum - minimumValidPrice) / range) * 100;
-      const right = ((maximum - minimumValidPrice) / range) * 100;
+      const selectedMaximum = Math.max(minimum, maximum);
+      const domainMaximum = selectedMaximum > maximumValidPrice
+        ? Math.min(Number.MAX_SAFE_INTEGER, selectedMaximum + maximumValidPrice)
+        : maximumValidPrice;
+      const left = (minimum / domainMaximum) * 100;
+      const right = (maximum / domainMaximum) * 100;
       q8RangeSelected.style.left = `${left}%`;
       q8RangeSelected.style.width = `${right - left}%`;
       q8MinSlider.style.left = `${left}%`;
       q8MaxSlider.style.left = `${right}%`;
-      q8MinSlider.setAttribute("aria-valuemin", String(minimumValidPrice));
+      q8MinSlider.setAttribute("aria-valuemin", "0");
       q8MinSlider.setAttribute("aria-valuemax", String(maximum));
       q8MinSlider.setAttribute("aria-valuenow", String(minimum));
       q8MinSlider.setAttribute("aria-valuetext", currency.format(minimum));
       q8MaxSlider.setAttribute("aria-valuemin", String(minimum));
-      q8MaxSlider.setAttribute("aria-valuemax", String(maximumValidPrice));
+      q8MaxSlider.setAttribute("aria-valuemax", String(domainMaximum));
       q8MaxSlider.setAttribute("aria-valuenow", String(maximum));
       q8MaxSlider.setAttribute("aria-valuetext", currency.format(maximum));
     }
@@ -2918,7 +2937,7 @@
       });
       q8Chart.replaceChildren();
       if (cityStats.length === 0) {
-        q8Answer.textContent = `No sales have valid prices from ${currency.format(minimum)} to ${currency.format(maximum)} and both listing dates.`;
+        q8Answer.textContent = `No sales with both listing dates have valid prices within the inclusive selected range of ${currency.format(minimum)} to ${currency.format(maximum)} and the underlying ${currency.format(minimumValidPrice)} to ${currency.format(maximumValidPrice)} limit.`;
         q8ResultCount.textContent = "0 dated sales";
         q8LoadState.textContent = "No cities have qualifying sales for this price range.";
         q8LoadState.hidden = false;
@@ -3162,15 +3181,14 @@
       if (
         !budgetValue.trim() ||
         !Number.isSafeInteger(budget) ||
-        budget < 0 ||
-        budget > maximumValidPrice
+        budget < 0
       ) {
         q10Budget.setAttribute("aria-invalid", "true");
-        q10Validation.textContent = `Enter a whole-dollar budget from ${currency.format(0)} to ${currency.format(maximumValidPrice)}, inclusive.`;
+        q10Validation.textContent = "Enter a nonnegative whole-dollar budget within the supported numeric range.";
         q10Validation.hidden = false;
         q10Answer.textContent = "Enter a valid maximum budget to view results.";
         q10ResultCount.textContent = "Results unavailable";
-        q10LoadState.textContent = "The maximum budget must be within the valid sale-price range.";
+        q10LoadState.textContent = "The maximum budget must be a nonnegative whole-dollar amount.";
         q10LoadState.hidden = false;
         return;
       }
@@ -3196,6 +3214,7 @@
         if (
           !Number.isSafeInteger(price) ||
           price < minimumValidPrice ||
+          price > maximumValidPrice ||
           price > budget ||
           !Number.isSafeInteger(beds) ||
           beds < minimumBedrooms
@@ -3577,16 +3596,18 @@
       if (!q8Records || !q8Columns) return;
       const minimum = Number(q8MinPrice.value);
       const maximum = Number(q8MaxPrice.value);
-      const minimumIsValid = Number.isSafeInteger(minimum) &&
-        minimum >= minimumValidPrice && minimum <= maximumValidPrice;
-      const maximumIsValid = Number.isSafeInteger(maximum) &&
-        maximum >= minimumValidPrice && maximum <= maximumValidPrice;
+      const minimumIsValid = q8MinPrice.value.trim() !== "" &&
+        Number.isSafeInteger(minimum) &&
+        minimum >= 0;
+      const maximumIsValid = q8MaxPrice.value.trim() !== "" &&
+        Number.isSafeInteger(maximum) &&
+        maximum >= 0;
       const ordered = minimumIsValid && maximumIsValid && minimum <= maximum;
       q8MinPrice.setAttribute("aria-invalid", String(!minimumIsValid || !ordered));
       q8MaxPrice.setAttribute("aria-invalid", String(!maximumIsValid || !ordered));
       if (!minimumIsValid || !maximumIsValid || !ordered) {
         const detail = !minimumIsValid || !maximumIsValid
-          ? `Both prices must be whole dollars from ${currency.format(minimumValidPrice)} to ${currency.format(maximumValidPrice)}, inclusive.`
+          ? "Both prices must be nonnegative whole-dollar amounts within the supported numeric range."
           : "The minimum price must not be greater than the maximum price.";
         showQ8Validation(detail);
         return;
@@ -3602,11 +3623,17 @@
     const updateQ8SliderFromPointer = (slider, clientX) => {
       const bounds = document.getElementById("q8-range-slider").getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (clientX - bounds.left) / bounds.width));
-      const value = Math.round(minimumValidPrice + ratio * (maximumValidPrice - minimumValidPrice));
+      const minimum = Number(q8MinPrice.value);
+      const maximum = Number(q8MaxPrice.value);
+      const selectedMaximum = Math.max(minimum, maximum);
+      const domainMaximum = selectedMaximum > maximumValidPrice
+        ? Math.min(Number.MAX_SAFE_INTEGER, selectedMaximum + maximumValidPrice)
+        : maximumValidPrice;
+      const value = Math.round(ratio * domainMaximum);
       if (slider === q8MinSlider) {
-        q8MinPrice.value = String(Math.min(value, Number(q8MaxPrice.value)));
+        q8MinPrice.value = String(Math.min(value, maximum));
       } else {
-        q8MaxPrice.value = String(Math.max(value, Number(q8MinPrice.value)));
+        q8MaxPrice.value = String(Math.max(value, minimum));
       }
       validateQ8Range();
     };
@@ -3639,8 +3666,14 @@
     q8RangeSlider.addEventListener("keydown", (event) => {
       const isMinimum = event.target === q8MinSlider;
       let value = Number(isMinimum ? q8MinPrice.value : q8MaxPrice.value);
-      const lower = isMinimum ? minimumValidPrice : Number(q8MinPrice.value);
-      const upper = isMinimum ? Number(q8MaxPrice.value) : maximumValidPrice;
+      const minimum = Number(q8MinPrice.value);
+      const maximum = Number(q8MaxPrice.value);
+      const selectedMaximum = Math.max(minimum, maximum);
+      const domainMaximum = selectedMaximum > maximumValidPrice
+        ? Math.min(Number.MAX_SAFE_INTEGER, selectedMaximum + maximumValidPrice)
+        : maximumValidPrice;
+      const lower = isMinimum ? 0 : minimum;
+      const upper = isMinimum ? maximum : domainMaximum;
       if (event.key === "ArrowLeft" || event.key === "ArrowDown") value -= 1000;
       else if (event.key === "ArrowRight" || event.key === "ArrowUp") value += 1000;
       else if (event.key === "PageDown") value -= 10000;
