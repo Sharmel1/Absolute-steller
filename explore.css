@@ -146,3 +146,64 @@ input:focus-visible, select:focus-visible, .table-scroll:focus-visible,
   nav a { min-height: 40px; font-size: .82rem; }
   [id] { scroll-margin-top: 120px; }
 }
+
+.questions-intro p:not(.eyebrow) { color: var(--muted); max-width: 90ch; }
+.chart-scale { color: var(--muted); font-size: .82rem; margin: 0 0 12px; }
+.numbers-disclosure { margin-top: 18px; }
+.numbers-disclosure summary { color: var(--royal-dark); cursor: pointer; font-weight: 750; padding: 10px 0; }
+.numbers-disclosure summary:focus-visible { outline: 3px solid #4169e1; outline-offset: 3px; }
+.numbers-disclosure .analysis-table-wrap { margin-top: 4px; }
+.numbers-disclosure p { color: var(--muted); }
+
+.q2-chart-row { grid-template-columns: minmax(140px, 190px) minmax(0, 1fr); gap: 5px 16px; }
+.dumbbell-track, .boxplot-track, .lollipop-track { position: relative; margin-inline: 8px; height: 24px; }
+.dumbbell-track::before, .lollipop-track::before { content: ""; position: absolute; top: 11px; left: 0; right: 0; height: 2px; background: var(--line); }
+.dumbbell-connector, .boxplot-whisker, .lollipop-stem { position: absolute; top: 11px; height: 3px; background: var(--slate); }
+.dumbbell-connector.is-winner { background: var(--royal); height: 4px; }
+.dumbbell-point, .dumbbell-key, .lollipop-dot, .dot-key { width: 12px; height: 12px; border-radius: 50%; display: inline-block; background: var(--royal); }
+.dumbbell-point { position: absolute; top: 6px; transform: translateX(-50%); }
+.dumbbell-point.median, .dumbbell-key.median { background: var(--white); border: 2px solid var(--royal-dark); }
+.dumbbell-point.mean { z-index: 1; }
+.dumbbell-values { grid-column: 2; color: var(--muted); font-size: .79rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rank-key { display: inline-block; width: 24px; border-top: 3px solid var(--royal); }
+.rank-key.down { border-top: 3px dashed var(--slate); }
+.rank-key.same { border-top: 2px dotted var(--muted); }
+.q3-slope.up { stroke: var(--royal); stroke-width: 3; }
+.q3-slope.down { stroke: var(--slate); stroke-width: 3; stroke-dasharray: 8 4; }
+.q3-slope.same { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 2 4; }
+.q3-point.up { fill: var(--royal); }
+.q3-point.down, .q3-point.same { fill: var(--slate); }
+.q3-city-label.up, .q3-city-label.down { fill: var(--navy); font-weight: 800; }
+.q4-bar.negative { background: #946114; }
+.q4-campus.is-decrease, .q4-value.is-decrease { color: #80530f; font-weight: 800; }
+html[data-theme="dark"] .q4-bar.negative { background: #e8bb6d; }
+html[data-theme="dark"] .q4-campus.is-decrease, html[data-theme="dark"] .q4-value.is-decrease { color: #f3cf92; }
+.q5-chart-row { grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 4px 14px; }
+.q5-value { grid-column: 2; text-align: left; white-space: normal; font-size: .78rem; }
+.boxplot-whisker { background: var(--navy); }
+.boxplot-box { position: absolute; top: 5px; height: 15px; background: var(--bar); border: 1px solid var(--navy); }
+.boxplot-median, .boxplot-cap { position: absolute; top: 3px; width: 2px; height: 19px; background: var(--navy); transform: translateX(-50%); }
+.boxplot-track.fastest .boxplot-box, .box-key.fastest { background: var(--royal); }
+.boxplot-track.slowest .boxplot-box, .box-key.slowest { background: #b47b28; }
+.box-key { display: inline-block; width: 15px; height: 12px; border: 1px solid var(--navy); }
+.q5-campus.fastest, .q5-value.fastest { color: var(--royal-dark); font-weight: 800; }
+.q5-campus.slowest, .q5-value.slowest { color: #80530f; font-weight: 800; }
+html[data-theme="dark"] .boxplot-track.slowest .boxplot-box, html[data-theme="dark"] .box-key.slowest { background: #e8bb6d; }
+html[data-theme="dark"] .q5-campus.slowest, html[data-theme="dark"] .q5-value.slowest { color: #f3cf92; }
+.lollipop-stem { background: var(--slate); }
+.lollipop-dot { position: absolute; top: 6px; transform: translateX(-50%); background: var(--slate); }
+.lollipop-stem.highest, .lollipop-dot.highest, .dot-key.highest { background: var(--royal); }
+.lollipop-stem.lowest { background: var(--navy); }
+.lollipop-dot.lowest, .dot-key.lowest { background: var(--white); border: 3px solid var(--navy); border-radius: 2px; }
+.dot-key { background: var(--slate); }
+.q6-value { white-space: normal; }
+@media (max-width: 680px) {
+  .q1-chart-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "city value" "track track"; }
+  .q1-chart-city { grid-area: city; }
+  .q1-chart-track { grid-area: track; }
+  .q1-chart-value { grid-area: value; }
+  .q2-chart-row, .q5-chart-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .dumbbell-values, .q5-value { grid-column: 1; }
+  .q5-chart-row { grid-template-areas: "campus" "track" "value"; }
+  .boxplot-track, .lollipop-track { grid-area: track; }
+}
