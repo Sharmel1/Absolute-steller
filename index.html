@@ -1441,7 +1441,7 @@
             <span class="visually-hidden">Search by city or state</span>
             <input id="city-search" type="search" placeholder="Search a city or state" autocomplete="off">
           </label>
-          <label class="sort-wrap" for="sort-order">
+          <label class="sort-wrap sort-control" for="sort-order">
             <span>Sort by</span>
             <select id="sort-order">
               <option value="price-desc">Highest median price</option>
@@ -1450,7 +1450,8 @@
             </select>
           </label>
         </div>
-        <div class="table-scroll">
+        <p class="scroll-hint overview-scroll-hint">Scroll horizontally to see all columns.</p>
+        <div class="table-scroll" role="region" aria-label="City overview table; scroll horizontally to see all columns" tabindex="0">
           <table>
             <caption>Median home sale price and qualifying sale count for each city.</caption>
             <thead>
@@ -1533,7 +1534,7 @@
         </article>
         <article class="analysis-card explore-block">
           <h3>Filtered city results</h3>
-          <label class="explore-sort">Sort by <select id="explore-sort"><option value="price-desc">Highest median price</option><option value="price-asc">Lowest median price</option><option value="name">City name</option><option value="count-desc">Most sales</option></select></label>
+          <label class="explore-sort sort-control">Sort by <select id="explore-sort"><option value="price-desc">Highest median price</option><option value="price-asc">Lowest median price</option><option value="name">City name</option><option value="count-desc">Most sales</option></select></label>
           <p>Scroll the table horizontally to see all columns.</p>
           <div class="analysis-table-wrap" role="region" aria-label="Filtered city results table" tabindex="0">
             <table class="analysis-table"><caption>Filtered median prices and qualifying sales by city and state</caption><thead><tr><th scope="col">City</th><th scope="col">Median sale price</th><th scope="col">Qualifying sales</th></tr></thead><tbody id="explore-table"></tbody></table>
@@ -1610,7 +1611,8 @@
           <span class="legend-item"><span class="legend-swatch unchanged" aria-hidden="true"></span>Same rank</span>
           <span class="legend-item"><span class="legend-swatch changed" aria-hidden="true"></span>Changed rank</span>
         </div>
-        <div class="q3-chart-wrap">
+        <p class="scroll-hint">Scroll horizontally to see the full chart.</p>
+        <div class="q3-chart-wrap" role="region" aria-label="City rank chart; scroll horizontally to see both rankings" tabindex="0">
           <svg class="q3-chart" id="q3-chart" role="img" aria-label="Slope chart comparing city rankings using all sale prices and prices from $10,000 to $5,000,000"></svg>
         </div>
         <p class="q3-load-state" id="q3-load-state" role="status">Loading rankings...</p>
@@ -1644,7 +1646,7 @@
       </div>
       <div class="analysis-card">
         <p class="analysis-chart-title">Change in median sale price by campus area, 2024–2025</p>
-        <p class="analysis-evidence">Percentage change from the 2024 median to the 2025 median. Bars extend from zero; increases are green and decreases are gold.</p>
+        <p class="analysis-evidence">Percentage change from the 2024 median to the 2025 median. Bars extend from zero; the largest increase is highlighted in blue.</p>
         <div class="q4-chart" id="q4-chart" role="list" aria-label="Diverging bar chart of median sale price percentage changes for each campus area"></div>
       </div>
       <div class="analysis-table-wrap">
@@ -1677,7 +1679,7 @@
       </div>
       <div class="analysis-card">
         <p class="analysis-chart-title">Median days from listing to contract by campus area</p>
-        <p class="analysis-evidence">Days on market is contract date minus list date. Only qualifying-price sales with both dates are included.</p>
+        <p class="analysis-evidence">Days on market is contract date minus list date. All sales with both dates are included, regardless of sale price.</p>
         <div class="q5-chart" id="q5-chart" role="list" aria-label="Horizontal bar chart of median days on market by campus area"></div>
       </div>
       <div class="analysis-table-wrap">
@@ -2324,7 +2326,7 @@
         const series = document.createElement("div");
         row.className = "q2-chart-row";
         row.setAttribute("role", "listitem");
-        label.className = "q2-city";
+        label.className = `q2-city${leaders.includes(city) ? " is-winner" : ""}`;
         label.textContent = `${city.city}, ${city.state}`;
         series.className = "q2-series";
 
@@ -2470,10 +2472,12 @@
         const y2 = yForRank(filteredRank);
         const labelY1 = y1 + allLabelOffsets.offsets.get(city);
         const labelY2 = y2 + filteredLabelOffsets.offsets.get(city);
+        const slope = createSvg("line", {
+          x1: leftX, y1, x2: rightX, y2, class: `q3-slope${classSuffix}`
+        });
+        slope.append(createSvg("title", {}, `${city.city}, ${city.state}: rank ${allRank} with all prices; rank ${filteredRank} with valid prices`));
         q3Chart.append(
-          createSvg("line", {
-            x1: leftX, y1, x2: rightX, y2, class: `q3-slope${classSuffix}`
-          }),
+          slope,
           createSvg("circle", {
             cx: leftX, cy: y1, r: 4, class: `q3-point${classSuffix}`
           }),
@@ -2742,19 +2746,19 @@
 
         row.className = "q4-chart-row";
         row.setAttribute("role", "listitem");
-        label.className = "q4-campus";
+        label.className = `q4-campus${leaders.includes(area) ? " is-winner" : ""}`;
         label.textContent = area.university;
         track.className = "q4-diverging-track";
         track.setAttribute("aria-hidden", "true");
         negativeSide.className = "q4-negative-side";
         positiveSide.className = "q4-positive-side";
         zero.className = "q4-zero";
-        bar.className = `q4-bar ${isNegative ? "negative" : "positive"}`;
+        bar.className = `q4-bar ${isNegative ? "negative" : "positive"}${leaders.includes(area) ? " is-winner" : ""}`;
         bar.style.width = `${(Math.abs(area.change) / maxMagnitude) * 100}%`;
         if (isNegative) negativeSide.append(bar);
         else positiveSide.append(bar);
         track.append(negativeSide, zero, positiveSide);
-        value.className = "q4-value";
+        value.className = `q4-value${leaders.includes(area) ? " is-winner" : ""}`;
         value.textContent = `${area.change > 0 ? "+" : ""}${precisePercentFormat.format(area.change)}%`;
         row.append(label, track, value);
         q4Chart.append(row);
@@ -2803,14 +2807,14 @@
         const value = document.createElement("span");
         row.className = "q5-chart-row";
         row.setAttribute("role", "listitem");
-        label.className = "q5-campus";
+        label.className = `q5-campus${fastest.includes(area) ? " is-winner" : ""}`;
         label.textContent = area.university;
         track.className = "q5-track";
         track.setAttribute("aria-hidden", "true");
-        bar.className = "q5-bar";
+        bar.className = `q5-bar${fastest.includes(area) ? " is-winner" : ""}`;
         bar.style.width = `${(area.medianDays / maxDays) * 100}%`;
         track.append(bar);
-        value.className = "q5-value";
+        value.className = `q5-value${fastest.includes(area) ? " is-winner" : ""}`;
         value.textContent = `${daysFormat.format(area.medianDays)} days · n=${countFormat.format(area.sales)}`;
         row.append(label, track, value);
         q5Chart.append(row);
@@ -3578,6 +3582,7 @@
         }, `${binCount}`));
       }
       const countTicks = [...new Set([0, Math.ceil(maximumBinCount / 2), maximumBinCount])];
+      q10Chart.append(createSvg("text", { x: 8, y: 12, class: "q10-axis-label" }, "Sales"));
       for (const tick of countTicks) {
         const y = bottom - (tick / maximumBinCount) * plotHeight;
         q10Chart.append(
@@ -3592,10 +3597,10 @@
         const x = left + index * barWidth + Math.max(1, barWidth * 0.08);
         const width = Math.max(1, barWidth * 0.84);
         const y = bottom - height;
+        const bar = createSvg("rect", { x, y, width, height, class: "q10-distance-bar" });
+        bar.append(createSvg("title", {}, `${index} to less than ${index + 1} miles: ${countFormat.format(count)} ${count === 1 ? "sale" : "sales"}`));
         q10Chart.append(
-          createSvg("rect", {
-            x, y, width, height, class: "q10-distance-bar"
-          }),
+          bar,
           createSvg("text", {
             x: left + (index + 0.5) * barWidth,
             y: Math.max(top - 3, y - 5),
@@ -3998,6 +4003,30 @@
     q10Campus.addEventListener("change", updateQ10);
     q10Budget.addEventListener("input", updateQ10);
     q10Bedrooms.addEventListener("change", updateQ10);
+    for (const wrapper of document.querySelectorAll(".analysis-table-wrap:not([tabindex])")) {
+      const caption = wrapper.querySelector("caption");
+      wrapper.setAttribute("role", "region");
+      wrapper.setAttribute("aria-label", `${caption.textContent} Scroll horizontally to see all columns.`);
+      wrapper.tabIndex = 0;
+      const hint = document.createElement("p");
+      hint.className = "scroll-hint";
+      hint.textContent = "Scroll horizontally to see all columns.";
+      wrapper.before(hint);
+    }
+
+    for (const chart of document.querySelectorAll("[id$='-chart'][role='list']")) {
+      const addTooltips = () => {
+        for (const row of chart.querySelectorAll("[role='listitem']")) {
+          row.title = Array.from(row.children)
+            .filter((child) => child.getAttribute("aria-hidden") !== "true")
+            .map((child) => child.innerText.trim().replace(/\s+/g, " "))
+            .filter(Boolean)
+            .join(" — ");
+        }
+      };
+      new MutationObserver(addTooltips).observe(chart, { childList: true, subtree: true });
+      addTooltips();
+    }
     loadData();
 
     // Highlight the nav link for the section nearest the top of the viewport.
