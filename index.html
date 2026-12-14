@@ -1544,6 +1544,13 @@
       </div>
     </section>
 
+    <section class="content shell questions-intro" aria-labelledby="questions-heading">
+      <p class="eyebrow">Analysis</p>
+      <h2 id="questions-heading">Ten Questions</h2>
+      <p>Q1–Q6 use the full dataset under each question's rules and do not change with interactive filters. Q7–Q10 have independent settings that update their written answers and charts.</p>
+      <p>Where a valid-price rule applies, sale prices from $10,000 to $5,000,000 are included at both endpoints. Q2 uses all prices, Q3 compares all prices with that range, Q5 uses all sales with both dates regardless of price, and Q9 counts dated sales regardless of price. A city is its city and state together; a campus area is the nearest university assigned to a sale.</p>
+    </section>
+
     <section class="content shell q1-section" id="q1" aria-labelledby="q1-heading">
       <div class="section-heading">
         <div>
@@ -1571,12 +1578,13 @@
         <span class="result-count" id="q2-result-count">Loading all sale records...</span>
       </div>
       <div class="analysis-card">
-        <p class="analysis-chart-title">Mean and median sale price by city and state</p>
+        <p class="analysis-chart-title">Mean and median sale price by city, sorted by percentage gap</p>
         <div class="chart-legend" aria-label="Chart legend">
-          <span class="legend-item"><span class="legend-swatch" aria-hidden="true"></span>Mean sale price</span>
-          <span class="legend-item"><span class="legend-swatch median" aria-hidden="true"></span>Median sale price</span>
+          <span class="legend-item"><span class="dumbbell-key mean" aria-hidden="true"></span>Mean</span>
+          <span class="legend-item"><span class="dumbbell-key median" aria-hidden="true"></span>Median</span>
         </div>
-        <div class="q2-chart" id="q2-chart" role="list" aria-label="Grouped bar chart of mean and median sale prices for every city"></div>
+        <p class="chart-scale" id="q2-scale"></p>
+        <div class="q2-chart" id="q2-chart" role="list" aria-label="Dumbbell chart of mean and median sale prices and percentage gaps for every city"></div>
       </div>
       <div class="analysis-table-wrap">
         <table class="analysis-table">
@@ -1608,8 +1616,9 @@
       <div class="analysis-card">
         <p class="analysis-chart-title">City rank by mean sale price</p>
         <div class="chart-legend" aria-label="Chart legend">
-          <span class="legend-item"><span class="legend-swatch unchanged" aria-hidden="true"></span>Same rank</span>
-          <span class="legend-item"><span class="legend-swatch changed" aria-hidden="true"></span>Changed rank</span>
+          <span class="legend-item"><span class="rank-key up" aria-hidden="true"></span>Moved up (solid)</span>
+          <span class="legend-item"><span class="rank-key down" aria-hidden="true"></span>Moved down (dashed)</span>
+          <span class="legend-item"><span class="rank-key same" aria-hidden="true"></span>Unchanged (dotted)</span>
         </div>
         <p class="scroll-hint">Scroll horizontally to see the full chart.</p>
         <div class="q3-chart-wrap" role="region" aria-label="City rank chart; scroll horizontally to see both rankings" tabindex="0">
@@ -1646,9 +1655,11 @@
       </div>
       <div class="analysis-card">
         <p class="analysis-chart-title">Change in median sale price by campus area, 2024–2025</p>
-        <p class="analysis-evidence">Percentage change from the 2024 median to the 2025 median. Bars extend from zero; the largest increase is highlighted in blue.</p>
+        <p class="analysis-evidence">Bars extend from zero. The largest increase is royal blue; decreases are marked with a contrasting color.</p>
         <div class="q4-chart" id="q4-chart" role="list" aria-label="Diverging bar chart of median sale price percentage changes for each campus area"></div>
       </div>
+      <details class="numbers-disclosure">
+      <summary>View these numbers as a table</summary>
       <div class="analysis-table-wrap">
         <table class="analysis-table">
           <caption>2024 and 2025 median qualifying sale prices and percentage change for each campus area.</caption>
@@ -1665,6 +1676,7 @@
           <tbody id="q4-rows"></tbody>
         </table>
       </div>
+      </details>
     </section>
 
     <section class="content shell analysis-section" id="q5" aria-labelledby="q5-heading">
@@ -1678,17 +1690,23 @@
         <span class="result-count" id="q5-result-count">Loading campus areas...</span>
       </div>
       <div class="analysis-card">
-        <p class="analysis-chart-title">Median days from listing to contract by campus area</p>
-        <p class="analysis-evidence">Days on market is contract date minus list date. All sales with both dates are included, regardless of sale price.</p>
-        <div class="q5-chart" id="q5-chart" role="list" aria-label="Horizontal bar chart of median days on market by campus area"></div>
+        <p class="analysis-chart-title">Days from listing to contract by campus area</p>
+        <p class="analysis-evidence">The box spans the 25th to 75th percentiles; its line is the median, and whiskers mark the 10th and 90th percentiles. Percentiles use linear interpolation at position (n − 1) × p in the sorted values. All sales with both dates are included, regardless of price.</p>
+        <div class="chart-legend"><span class="legend-item"><span class="box-key fastest" aria-hidden="true"></span>Fastest median</span><span class="legend-item"><span class="box-key slowest" aria-hidden="true"></span>Slowest median</span></div>
+        <p class="chart-scale" id="q5-scale"></p>
+        <div class="q5-chart" id="q5-chart" role="list" aria-label="Horizontal box plots of days on market by campus area"></div>
       </div>
       <div class="analysis-table-wrap">
         <table class="analysis-table">
-          <caption>Median days on market and qualifying sale count for each campus area.</caption>
+          <caption>Days-on-market percentiles in days and qualifying sale count for each campus area.</caption>
           <thead>
             <tr>
               <th scope="col">Campus area</th>
+              <th class="number-cell" scope="col">10th percentile</th>
+              <th class="number-cell" scope="col">25th percentile</th>
               <th class="number-cell" scope="col">Median days</th>
+              <th class="number-cell" scope="col">75th percentile</th>
+              <th class="number-cell" scope="col">90th percentile</th>
               <th class="number-cell" scope="col">Qualifying sales</th>
             </tr>
           </thead>
@@ -1710,7 +1728,9 @@
       <div class="analysis-card">
         <p class="analysis-chart-title">Weighted annual property tax burden by campus area</p>
         <p class="analysis-evidence">Sum of available annual property taxes divided by the corresponding qualifying sale-price sum. Missing tax values are excluded, not treated as zero.</p>
-        <div class="q6-chart" id="q6-chart" role="list" aria-label="Horizontal bar chart of weighted annual property tax burden by campus area"></div>
+        <div class="chart-legend"><span class="legend-item"><span class="dot-key highest" aria-hidden="true"></span>Highest</span><span class="legend-item"><span class="dot-key lowest" aria-hidden="true"></span>Lowest</span><span class="legend-item"><span class="dot-key" aria-hidden="true"></span>Other campus areas</span></div>
+        <p class="chart-scale" id="q6-scale"></p>
+        <div class="q6-chart" id="q6-chart" role="list" aria-label="Horizontal lollipop chart of weighted annual property tax burden by campus area"></div>
       </div>
       <div class="analysis-table-wrap">
         <table class="analysis-table">
@@ -1749,6 +1769,7 @@
         <p class="analysis-evidence">Each city uses sales with exactly the selected number of bedrooms and sale prices from $10,000 to $5,000,000, inclusive. Lowest-price ties are highlighted in royal blue.</p>
         <div class="q7-chart" id="q7-chart" role="list" aria-label="Horizontal bar chart of median sale prices by city for the selected exact bedroom count"></div>
         <p class="q7-load-state" id="q7-load-state" role="status">Choose a bedroom count to show qualifying cities.</p>
+        <details class="numbers-disclosure"><summary>View these numbers as a table</summary><div class="analysis-table-wrap"><table class="analysis-table"><caption>Median sale price and qualifying sales by city for the selected bedroom count.</caption><thead><tr><th scope="col">City</th><th scope="col">Median sale price</th><th scope="col">Qualifying sales</th></tr></thead><tbody id="q7-table-rows"></tbody></table></div><p id="q7-table-status" role="status">Loading sale records...</p></details>
       </div>
     </section>
 
@@ -1785,9 +1806,10 @@
         </div>
         <p class="q8-validation" id="q8-validation" role="alert" hidden></p>
         <p class="analysis-chart-title">Median days from listing to contract by city</p>
-        <p class="analysis-evidence">Includes only sales with valid prices within the selected inclusive range and both list_date and contract_date. Days on market is contract_date minus list_date; missing dates are excluded.</p>
+        <p class="analysis-evidence">Both selected endpoints are included. Custom bounds may exceed $5,000,000, but sales must also be within the inclusive $10,000–$5,000,000 valid-price range. Days on market is contract_date minus list_date; missing dates are excluded.</p>
         <div class="q8-chart" id="q8-chart" role="list" aria-label="Horizontal bar chart of median days on market by city"></div>
         <p class="q8-load-state" id="q8-load-state" role="status">Loading sale records...</p>
+        <details class="numbers-disclosure"><summary>View these numbers as a table</summary><div class="analysis-table-wrap"><table class="analysis-table"><caption>Median days on market and qualifying sales by city in the selected price range.</caption><thead><tr><th scope="col">City</th><th scope="col">Median days</th><th scope="col">Qualifying sales</th></tr></thead><tbody id="q8-table-rows"></tbody></table></div><p id="q8-table-status" role="status">Loading sale records...</p></details>
       </div>
     </section>
 
@@ -1819,6 +1841,7 @@
         <p class="analysis-evidence">Counts include every row for the selected city and year with a sale_date, regardless of sale price. Months with no recorded sales remain at zero.</p>
         <div class="q9-month-chart" id="q9-chart" role="list" aria-label="Chronological bar chart of monthly sale counts"></div>
         <p class="q9-load-state" id="q9-load-state" role="status">Loading sale records...</p>
+        <details class="numbers-disclosure"><summary>View these numbers as a table</summary><div class="analysis-table-wrap"><table class="analysis-table"><caption>Monthly sales for the selected city and year.</caption><thead><tr><th scope="col">Month</th><th scope="col">Sales</th></tr></thead><tbody id="q9-table-rows"></tbody></table></div><p id="q9-table-status" role="status">Loading sale records...</p></details>
       </div>
     </section>
 
@@ -1860,6 +1883,7 @@
         </div>
         <p class="visually-hidden" id="q10-chart-description"></p>
         <p class="q10-load-state" id="q10-load-state" role="status">Loading sale records...</p>
+        <details class="numbers-disclosure"><summary>View these numbers as a table</summary><p id="q10-table-summary" role="status">Loading sale records...</p><div class="analysis-table-wrap"><table class="analysis-table"><caption>Counts of valid distances in one-mile intervals for the selected conditions.</caption><thead><tr><th scope="col">Distance interval (miles)</th><th scope="col">Valid distances</th></tr></thead><tbody id="q10-table-rows"></tbody></table></div></details>
       </div>
     </section>
 
@@ -1924,7 +1948,7 @@
             <li>A city is identified by its city and state together; campus area is identified by the university column.</li>
             <li>Use the median unless a question specifically asks for the mean, and report every tie.</li>
             <li>Missing values stay missing, not zero. Days on market is contract date minus list date, using only rows with both dates; year and month come from sale date.</li>
-            <li>Q4 uses sale prices from $10,000 to $5,000,000, inclusive, grouped by sale year. Q5 uses every sale with both list_date and contract_date, regardless of sale price. Q6 uses valid sale prices from $10,000 to $5,000,000, inclusive, and includes only rows where tax_annual_amount is greater than zero and strictly less than 10% of that sale price; both sums use those same rows.</li>
+            <li>Q4 uses sale prices from $10,000 to $5,000,000, inclusive, grouped by sale year. Q5 uses every sale with both list_date and contract_date, regardless of sale price; its percentiles use linear interpolation at position (n − 1) × p in the sorted days. Q6 uses valid sale prices from $10,000 to $5,000,000, inclusive, and includes only rows where tax_annual_amount is greater than zero and strictly less than 10% of that sale price; both sums use those same rows.</li>
             <li>Q7 matches the selected integer bedroom count exactly, uses the inclusive valid sale-price range, and omits missing or invalid bedroom, city, state, and price values.</li>
             <li>Q8 requires both list_date and contract_date and applies the visitor's inclusive price bounds within the underlying valid-price range of $10,000 to $5,000,000; custom bounds may be any nonnegative whole-dollar amounts. Q9 counts all rows with sale_date for the selected city and year, without a price restriction. Q10 applies the selected campus, nonnegative maximum budget, and minimum bedroom count while retaining the $10,000 to $5,000,000 inclusive valid-price range; it reports matching sales separately from rows with a valid miles_to_campus value.</li>
             <li>Keep sales with repeated street addresses. Use listing_id as the unique sale identifier.</li>
@@ -1963,6 +1987,9 @@
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
+    const formatExactCurrency = (value) => Number.isInteger(value)
+      ? currency.format(value)
+      : preciseCurrency.format(value);
     const countFormat = new Intl.NumberFormat("en-US");
     const precisePercentFormat = new Intl.NumberFormat("en-US", {
       minimumFractionDigits: 8,
@@ -2100,6 +2127,13 @@
       return (values[middle - 1] + values[middle]) / 2;
     }
 
+    function percentile(ordered, proportion) {
+      const position = (ordered.length - 1) * proportion;
+      const lower = Math.floor(position);
+      const upper = Math.ceil(position);
+      return ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower);
+    }
+
     function compareRationals(firstNumerator, firstDenominator, secondNumerator, secondDenominator) {
       const first = BigInt(firstNumerator) * BigInt(secondDenominator);
       const second = BigInt(secondNumerator) * BigInt(firstDenominator);
@@ -2170,11 +2204,13 @@
     function renderQ1(includedSales) {
       const highestMedian = Math.max(...q1Cities.map((city) => city.median));
       const highestCities = q1Cities.filter((city) => city.median === highestMedian);
-      const cityNames = highestCities.map((city) => `${city.city}, ${city.state}`);
-      const joinedNames = cityNames.length > 1
-        ? `${cityNames.slice(0, -1).join(", ")} and ${cityNames.at(-1)}`
-        : cityNames[0];
-      q1Answer.textContent = `${joinedNames}${cityNames.length > 1 ? " have the" : " has the"} highest median sale price at ${currency.format(highestMedian)}.`;
+      const orderedMedians = [...new Set(q1Cities.map((city) => city.median))].sort((a, b) => b - a);
+      const describe = (cities) => cities.map((city) =>
+        `${city.city}, ${city.state} (${formatExactCurrency(city.median)}; ${countFormat.format(city.sales)} sales)`
+      ).join("; ");
+      const secondCities = q1Cities.filter((city) => city.median === orderedMedians[1]);
+      const lowestCities = q1Cities.filter((city) => city.median === orderedMedians.at(-1));
+      q1Answer.textContent = `Highest median: ${describe(highestCities)}.${secondCities.length ? ` Second-highest: ${describe(secondCities)}.` : ""} Lowest: ${describe(lowestCities)}.`;
       q1ResultCount.textContent = `${q1Cities.length} cities · ${countFormat.format(includedSales)} qualifying sales`;
 
       q1Chart.replaceChildren();
@@ -2199,7 +2235,7 @@
         bar.style.width = `${(city.median / highestMedian) * 100}%`;
         track.append(bar);
         value.className = `q1-chart-value${isHighest ? " is-highest" : ""}`;
-        value.textContent = currency.format(city.median);
+        value.textContent = formatExactCurrency(city.median);
         row.append(label, track, value);
         q1Chart.append(row);
       }
@@ -2271,6 +2307,18 @@
       return cell;
     }
 
+    function updateQuestionTable(question, rows, status = "") {
+      const body = document.getElementById(`${question}-table-rows`);
+      body.replaceChildren();
+      for (const values of rows) {
+        const row = document.createElement("tr");
+        values.forEach((value, index) => row.append(makeTableCell(value, index ? "number-cell" : "")));
+        body.append(row);
+      }
+      const message = document.getElementById(`${question}-table-status`);
+      if (message) message.textContent = status;
+    }
+
     function renderQ2(cityStats, allSales) {
       let leaders = [];
       for (const city of cityStats) {
@@ -2311,45 +2359,50 @@
         return `${city.city}, ${city.state} has an asymmetric sale-price distribution`;
       });
       q2Evidence.textContent = `The gap is supported by this tail evidence: ${evidence.join("; ")}. Q2 includes all ${countFormat.format(allSales)} recorded prices without a price-range rule.`;
+      if (leader.prices.length > 1) {
+        const remaining = leader.prices.slice(0, -1);
+        const comparisonMean = (leader.priceSum - leader.prices.at(-1)) / remaining.length;
+        const comparisonMedian = median(remaining);
+        const comparisonGap = comparisonMedian === 0 ? NaN : (comparisonMean - comparisonMedian) / comparisonMedian * 100;
+        q2Evidence.textContent += ` Explanatory comparison only: removing the single largest sale (${currency.format(leader.prices.at(-1))}) changes ${leader.city}'s mean from ${preciseCurrency.format(leader.mean)} to ${preciseCurrency.format(comparisonMean)} and gap from ${precisePercentFormat.format(leader.gap)}% to ${precisePercentFormat.format(comparisonGap)}%; the official Q2 calculation still includes it.`;
+      }
       q2ResultCount.textContent = `${cityStats.length} cities · ${countFormat.format(allSales)} sales included`;
 
       q2Chart.replaceChildren();
       const chartCities = [...cityStats].sort((a, b) =>
-        -compareRationals(a.priceSum, a.priceCount, b.priceSum, b.priceCount) ||
+        -compareRationals(a.gapNumerator, a.gapDenominator, b.gapNumerator, b.gapDenominator) ||
         a.city.localeCompare(b.city) ||
         a.state.localeCompare(b.state)
       );
-      const highestMean = Math.max(...chartCities.map((city) => city.mean));
+      const maximumPrice = Math.max(...chartCities.flatMap((city) => [city.mean, city.median])) || 1;
+      document.getElementById("q2-scale").textContent = `Common horizontal scale: $0–${preciseCurrency.format(maximumPrice)}`;
       for (const city of chartCities) {
         const row = document.createElement("div");
         const label = document.createElement("span");
-        const series = document.createElement("div");
+        const track = document.createElement("div");
+        const connector = document.createElement("span");
+        const meanPoint = document.createElement("span");
+        const medianPoint = document.createElement("span");
+        const values = document.createElement("span");
         row.className = "q2-chart-row";
         row.setAttribute("role", "listitem");
         label.className = `q2-city${leaders.includes(city) ? " is-winner" : ""}`;
         label.textContent = `${city.city}, ${city.state}`;
-        series.className = "q2-series";
-
-        for (const item of [
-          { value: city.mean, kind: "mean" },
-          { value: city.median, kind: "median" }
-        ]) {
-          const line = document.createElement("div");
-          const track = document.createElement("div");
-          const bar = document.createElement("div");
-          const value = document.createElement("span");
-          line.className = "q2-bar-line";
-          track.className = "q2-bar-track";
-          track.setAttribute("aria-hidden", "true");
-          bar.className = `q2-bar${item.kind === "median" ? " median" : ""}`;
-          bar.style.width = `${(item.value / highestMean) * 100}%`;
-          track.append(bar);
-          value.className = "q2-value";
-          value.textContent = preciseCurrency.format(item.value);
-          line.append(track, value);
-          series.append(line);
-        }
-        row.append(label, series);
+        const meanPosition = city.mean / maximumPrice * 100;
+        const medianPosition = city.median / maximumPrice * 100;
+        track.className = "dumbbell-track";
+        track.setAttribute("aria-hidden", "true");
+        connector.className = `dumbbell-connector${leaders.includes(city) ? " is-winner" : ""}`;
+        connector.style.left = `${Math.min(meanPosition, medianPosition)}%`;
+        connector.style.width = `${Math.abs(meanPosition - medianPosition)}%`;
+        meanPoint.className = "dumbbell-point mean";
+        meanPoint.style.left = `${meanPosition}%`;
+        medianPoint.className = "dumbbell-point median";
+        medianPoint.style.left = `${medianPosition}%`;
+        track.append(connector, medianPoint, meanPoint);
+        values.className = "dumbbell-values";
+        values.textContent = `Mean ${preciseCurrency.format(city.mean)} · Median ${preciseCurrency.format(city.median)} · Gap ${precisePercentFormat.format(city.gap)}%`;
+        row.append(label, track, values);
         q2Chart.append(row);
       }
 
@@ -2466,8 +2519,8 @@
       for (const city of allRanked) {
         const allRank = allRanks.get(city);
         const filteredRank = filteredRanks.get(city);
-        const changed = allRank !== filteredRank;
-        const classSuffix = changed ? " changed" : "";
+        const direction = filteredRank < allRank ? "up" : filteredRank > allRank ? "down" : "same";
+        const classSuffix = ` ${direction}`;
         const y1 = yForRank(allRank);
         const y2 = yForRank(filteredRank);
         const labelY1 = y1 + allLabelOffsets.offsets.get(city);
@@ -2475,7 +2528,7 @@
         const slope = createSvg("line", {
           x1: leftX, y1, x2: rightX, y2, class: `q3-slope${classSuffix}`
         });
-        slope.append(createSvg("title", {}, `${city.city}, ${city.state}: rank ${allRank} with all prices; rank ${filteredRank} with valid prices`));
+        slope.append(createSvg("title", {}, `${city.city}, ${city.state}: rank ${allRank} with all prices; rank ${filteredRank} with valid prices; ${direction === "same" ? "unchanged" : `moved ${direction} ${Math.abs(allRank - filteredRank)}`}`));
         q3Chart.append(
           slope,
           createSvg("circle", {
@@ -2667,6 +2720,7 @@
           return {
             university: area.university,
             medianDays: median(area.daysOnMarket),
+            percentiles: [0.1, 0.25, 0.5, 0.75, 0.9].map((p) => percentile(area.daysOnMarket, p)),
             sales: area.daysOnMarket.length
           };
         });
@@ -2746,7 +2800,7 @@
 
         row.className = "q4-chart-row";
         row.setAttribute("role", "listitem");
-        label.className = `q4-campus${leaders.includes(area) ? " is-winner" : ""}`;
+        label.className = `q4-campus${leaders.includes(area) ? " is-winner" : ""}${isNegative ? " is-decrease" : ""}`;
         label.textContent = area.university;
         track.className = "q4-diverging-track";
         track.setAttribute("aria-hidden", "true");
@@ -2758,7 +2812,7 @@
         if (isNegative) negativeSide.append(bar);
         else positiveSide.append(bar);
         track.append(negativeSide, zero, positiveSide);
-        value.className = `q4-value${leaders.includes(area) ? " is-winner" : ""}`;
+        value.className = `q4-value${leaders.includes(area) ? " is-winner" : ""}${isNegative ? " is-decrease" : ""}`;
         value.textContent = `${area.change > 0 ? "+" : ""}${precisePercentFormat.format(area.change)}%`;
         row.append(label, track, value);
         q4Chart.append(row);
@@ -2795,7 +2849,13 @@
       q5ResultCount.textContent = `${areas.length} campus areas · ${countFormat.format(areas.reduce((total, area) => total + area.sales, 0))} dated sales`;
 
       q5Chart.replaceChildren();
-      const maxDays = Math.max(...areas.map((area) => area.medianDays)) || 1;
+      const minimumDays = Math.min(0, ...areas.map((area) => area.percentiles[0]));
+      const maximumDays = Math.max(0, ...areas.map((area) => area.percentiles[4]));
+      const dayRange = maximumDays - minimumDays || 1;
+      const position = (value) => (value - minimumDays) / dayRange * 100;
+      const percentileFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+      q5Chart.setAttribute("aria-label", `Horizontal box plots of days on market by campus area, common scale ${percentileFormat.format(minimumDays)} to ${percentileFormat.format(maximumDays)} days`);
+      document.getElementById("q5-scale").textContent = `Common horizontal scale: ${percentileFormat.format(minimumDays)}–${percentileFormat.format(maximumDays)} days`;
       const chartAreas = [...areas].sort((a, b) =>
         a.medianDays - b.medianDays || a.university.localeCompare(b.university)
       );
@@ -2803,19 +2863,35 @@
         const row = document.createElement("div");
         const label = document.createElement("span");
         const track = document.createElement("div");
-        const bar = document.createElement("div");
+        const whisker = document.createElement("span");
+        const box = document.createElement("span");
+        const middle = document.createElement("span");
+        const leftCap = document.createElement("span");
+        const rightCap = document.createElement("span");
         const value = document.createElement("span");
+        const [p10, p25, p50, p75, p90] = area.percentiles;
+        const highlight = fastest.includes(area) ? " fastest" : slowest.includes(area) ? " slowest" : "";
         row.className = "q5-chart-row";
         row.setAttribute("role", "listitem");
-        label.className = `q5-campus${fastest.includes(area) ? " is-winner" : ""}`;
+        label.className = `q5-campus${highlight}`;
         label.textContent = area.university;
-        track.className = "q5-track";
+        track.className = `boxplot-track${highlight}`;
         track.setAttribute("aria-hidden", "true");
-        bar.className = `q5-bar${fastest.includes(area) ? " is-winner" : ""}`;
-        bar.style.width = `${(area.medianDays / maxDays) * 100}%`;
-        track.append(bar);
-        value.className = `q5-value${fastest.includes(area) ? " is-winner" : ""}`;
-        value.textContent = `${daysFormat.format(area.medianDays)} days · n=${countFormat.format(area.sales)}`;
+        whisker.className = "boxplot-whisker";
+        whisker.style.left = `${position(p10)}%`;
+        whisker.style.width = `${position(p90) - position(p10)}%`;
+        box.className = "boxplot-box";
+        box.style.left = `${position(p25)}%`;
+        box.style.width = `${position(p75) - position(p25)}%`;
+        middle.className = "boxplot-median";
+        middle.style.left = `${position(p50)}%`;
+        leftCap.className = "boxplot-cap";
+        leftCap.style.left = `${position(p10)}%`;
+        rightCap.className = "boxplot-cap";
+        rightCap.style.left = `${position(p90)}%`;
+        track.append(whisker, box, middle, leftCap, rightCap);
+        value.className = `q5-value${highlight}`;
+        value.textContent = `Median ${daysFormat.format(area.medianDays)} days · n=${countFormat.format(area.sales)} · P10–P90 ${percentileFormat.format(p10)}–${percentileFormat.format(p90)} days · P25–P75 ${percentileFormat.format(p25)}–${percentileFormat.format(p75)} days`;
         row.append(label, track, value);
         q5Chart.append(row);
       }
@@ -2825,7 +2901,11 @@
         const row = document.createElement("tr");
         row.append(
           makeTableCell(area.university),
+          makeTableCell(percentileFormat.format(area.percentiles[0]), "number-cell"),
+          makeTableCell(percentileFormat.format(area.percentiles[1]), "number-cell"),
           makeTableCell(daysFormat.format(area.medianDays), "number-cell"),
+          makeTableCell(percentileFormat.format(area.percentiles[3]), "number-cell"),
+          makeTableCell(percentileFormat.format(area.percentiles[4]), "number-cell"),
           makeTableCell(countFormat.format(area.sales), "number-cell")
         );
         q5Rows.append(row);
@@ -2856,6 +2936,8 @@
 
       q6Chart.replaceChildren();
       const maxBurden = Math.max(...areas.map((area) => area.burden)) || 1;
+      q6Chart.setAttribute("aria-label", `Horizontal lollipop chart of property tax burden by campus area, common scale 0 to ${precisePercentFormat.format(maxBurden)} percent`);
+      document.getElementById("q6-scale").textContent = `Common horizontal scale: 0–${precisePercentFormat.format(maxBurden)}%`;
       const chartAreas = [...areas].sort((a, b) =>
         b.burden - a.burden || a.university.localeCompare(b.university)
       );
@@ -2863,7 +2945,8 @@
         const row = document.createElement("div");
         const label = document.createElement("span");
         const track = document.createElement("div");
-        const bar = document.createElement("div");
+        const stem = document.createElement("span");
+        const dot = document.createElement("span");
         const value = document.createElement("span");
         row.className = "q6-chart-row";
         row.setAttribute("role", "listitem");
@@ -2871,13 +2954,15 @@
         const isLowest = lowestAreas.includes(area);
         label.className = `q6-campus${isHighest ? " is-highest" : ""}${isLowest ? " is-lowest" : ""}`;
         label.textContent = area.university;
-        track.className = "q6-track";
+        track.className = "lollipop-track";
         track.setAttribute("aria-hidden", "true");
-        bar.className = `q6-bar${isHighest ? " is-highest" : ""}${isLowest ? " is-lowest" : ""}`;
-        bar.style.width = `${(area.burden / maxBurden) * 100}%`;
-        track.append(bar);
+        stem.className = `lollipop-stem${isHighest ? " highest" : ""}${isLowest ? " lowest" : ""}`;
+        stem.style.width = `${(area.burden / maxBurden) * 100}%`;
+        dot.className = `lollipop-dot${isHighest ? " highest" : ""}${isLowest ? " lowest" : ""}`;
+        dot.style.left = `${(area.burden / maxBurden) * 100}%`;
+        track.append(stem, dot);
         value.className = `q6-value${isHighest ? " is-highest" : ""}${isLowest ? " is-lowest" : ""}`;
-        value.textContent = `${precisePercentFormat.format(area.burden)}%`;
+        value.textContent = `${precisePercentFormat.format(area.burden)}%${isHighest ? " · Highest" : ""}${isLowest ? " · Lowest" : ""}`;
         row.append(label, track, value);
         q6Chart.append(row);
       }
@@ -3066,6 +3151,7 @@
 
     function renderQ7(records, cityIndex, stateIndex, priceIndex, bedsIndex, selectedValue) {
       q7Chart.replaceChildren();
+      updateQuestionTable("q7", [], "Choose a bedroom count to see results.");
       if (selectedValue === "") {
         q7Answer.textContent = "Choose an exact bedroom count to calculate city medians.";
         q7ResultCount.textContent = "Choose a bedroom count";
@@ -3092,6 +3178,7 @@
         selectedBedrooms
       );
       if (summary.cities.length === 0) {
+        updateQuestionTable("q7", [], "No qualifying sales for this bedroom count.");
         q7Answer.textContent = `No qualifying sales were found for exactly ${selectedBedrooms} ${selectedBedrooms === 1 ? "bedroom" : "bedrooms"} in the valid price range.`;
         q7ResultCount.textContent = "0 qualifying sales";
         q7LoadState.textContent = "No cities have qualifying sales for this bedroom count.";
@@ -3118,6 +3205,9 @@
       const chartCities = [...summary.cities].sort((a, b) =>
         a.median - b.median || a.city.localeCompare(b.city) || a.state.localeCompare(b.state)
       );
+      updateQuestionTable("q7", chartCities.map((city) => [
+        `${city.city}, ${city.state}`, preciseCurrency.format(city.median), countFormat.format(city.sales)
+      ]));
       const maximumMedian = Math.max(...chartCities.map((city) => city.median));
       for (const city of chartCities) {
         const isLowest = city.median === lowestMedian;
@@ -3164,6 +3254,7 @@
     }
 
     function showQ8Validation(message) {
+      updateQuestionTable("q8", [], message);
       q8Answer.textContent = "Enter a valid inclusive sale-price range to view results.";
       q8ResultCount.textContent = "Results unavailable";
       q8Validation.textContent = message;
@@ -3213,6 +3304,7 @@
       });
       q8Chart.replaceChildren();
       if (cityStats.length === 0) {
+        updateQuestionTable("q8", [], "No qualifying dated sales in this price range.");
         q8Answer.textContent = `No sales with both listing dates have valid prices within the inclusive selected range of ${currency.format(minimum)} to ${currency.format(maximum)} and the underlying ${currency.format(minimumValidPrice)} to ${currency.format(maximumValidPrice)} limit.`;
         q8ResultCount.textContent = "0 dated sales";
         q8LoadState.textContent = "No cities have qualifying sales for this price range.";
@@ -3241,6 +3333,9 @@
         a.city.localeCompare(b.city) ||
         a.state.localeCompare(b.state)
       );
+      updateQuestionTable("q8", chartCities.map((city) => [
+        `${city.city}, ${city.state}`, `${daysFormat.format(city.medianDays)} days`, countFormat.format(city.sales)
+      ]));
       for (const city of chartCities) {
         const isFastest = city.medianDays === shortestDays;
         const row = document.createElement("div");
@@ -3324,6 +3419,7 @@
 
     function renderQ9(records, columns, selectedCity, selectedYear) {
       q9Chart.replaceChildren();
+      updateQuestionTable("q9", [], "Choose a valid city and year.");
       if (!selectedCity || !Number.isSafeInteger(selectedYear)) {
         q9Answer.textContent = "Choose a city and sale year to count monthly sales.";
         q9ResultCount.textContent = "Choose a city and year";
@@ -3374,6 +3470,7 @@
         ? `${peakMonths.join(", ")} tie for the most sales at ${countFormat.format(maximumCount)} each`
         : `${peakMonths[0]} has the most sales at ${countFormat.format(maximumCount)} ${maximumCount === 1 ? "sale" : "sales"}`;
       const totalSales = monthlyCounts.reduce((sum, count) => sum + count, 0);
+      updateQuestionTable("q9", monthNames.map((month, index) => [month, countFormat.format(monthlyCounts[index])]));
       q9Answer.textContent = totalSales === 0
         ? `No sales were recorded for ${cityName}, ${stateName} in ${selectedYear}. Monthly counts: ${monthlyDetails.join("; ")}. All 12 months tie for the most sales at 0.`
         : `${cityName}, ${stateName} in ${selectedYear}: ${monthlyDetails.join("; ")}. ${peakDescription}.`;
@@ -3452,6 +3549,9 @@
       q10Chart.replaceChildren();
       q10ChartSummary.textContent = "";
       q10ChartDescription.textContent = "";
+      updateQuestionTable("q10", []);
+      const tableSummary = document.getElementById("q10-table-summary");
+      tableSummary.textContent = "Choose valid conditions to see results.";
       const budget = Number(budgetValue);
       const minimumBedrooms = Number(bedroomsValue);
       if (
@@ -3506,6 +3606,7 @@
       const matchingSalesLabel = `${countFormat.format(matchingSales)} matching ${matchingSales === 1 ? "sale" : "sales"}`;
       const distanceLabel = `${countFormat.format(distances.length)} valid ${distances.length === 1 ? "distance" : "distances"}`;
       q10ResultCount.textContent = `${matchingSalesLabel} · ${distanceLabel}`;
+      tableSummary.textContent = `${matchingSalesLabel} · ${distanceLabel}.`;
       q10LoadState.hidden = true;
       if (matchingSales === 0) {
         q10Answer.textContent = `No sales match ${campus}, a budget up to ${currency.format(budget)}, and at least ${minimumBedrooms} ${minimumBedrooms === 1 ? "bedroom" : "bedrooms"} under the valid-price rule.`;
@@ -3526,6 +3627,7 @@
 
       distances.sort((a, b) => a - b);
       const medianDistance = median(distances);
+      tableSummary.textContent = `${matchingSalesLabel} · ${distanceLabel} · Median ${milesFormat.format(medianDistance)} miles.`;
       const distanceDetail = distances.length === matchingSales
         ? matchingSales === 1
           ? "the matching sale has a valid distance"
@@ -3538,6 +3640,9 @@
       const binCount = Math.floor(distances.at(-1)) + 1;
       const bins = Array(binCount).fill(0);
       for (const distance of distances) bins[Math.floor(distance)] += 1;
+      updateQuestionTable("q10", bins.map((count, index) => [
+        `${index} to less than ${index + 1}`, countFormat.format(count)
+      ]));
       const svgNamespace = "http://www.w3.org/2000/svg";
       const createSvg = (name, attributes, text = "") => {
         const element = document.createElementNS(svgNamespace, name);
@@ -3640,6 +3745,7 @@
         q7Bedrooms.append(option);
       }
       q7Bedrooms.disabled = bedroomCounts.size === 0;
+      updateQuestionTable("q7", [], bedroomCounts.size ? "Choose a bedroom count to see results." : "No valid bedroom counts are available.");
       if (bedroomCounts.size === 0) {
         q7Answer.textContent = "No valid bedroom counts are available in the sale data.";
         q7ResultCount.textContent = "Results unavailable";
@@ -3682,7 +3788,7 @@
         stateCell.className = "state-cell";
         stateCell.textContent = city.state;
         priceCell.className = "price-cell";
-        priceCell.textContent = currency.format(city.median);
+        priceCell.textContent = formatExactCurrency(city.median);
         salesCell.className = "sales-cell";
         salesCell.textContent = countFormat.format(city.sales);
         barCell.className = "bar-cell";
@@ -3760,6 +3866,7 @@
           q7Answer.textContent = "Bedroom data is unavailable, so Q7 could not be calculated.";
           q7ResultCount.textContent = "Results unavailable";
           q7LoadState.textContent = "The CSV does not contain a beds column.";
+          updateQuestionTable("q7", [], "The CSV does not contain a beds column.");
         }
 
         q8Records = records;
@@ -3780,6 +3887,8 @@
         populateQ9Selectors(records, q9Columns);
         if (!q9City.disabled && !q9Year.disabled) {
           renderQ9(records, q9Columns, q9City.value, Number(q9Year.value));
+        } else {
+          updateQuestionTable("q9", [], "No valid city and year selections are available.");
         }
 
         if (bedsIndex >= 0 && distanceIndex >= 0) {
@@ -3794,6 +3903,8 @@
               q10Budget.value,
               q10Bedrooms.value
             );
+          } else {
+            document.getElementById("q10-table-summary").textContent = "No valid campus and bedroom selections are available.";
           }
         } else {
           q10Campus.disabled = true;
@@ -3803,6 +3914,7 @@
           q10ResultCount.textContent = "Results unavailable";
           q10LoadState.textContent = "The CSV must contain university, beds, and miles_to_campus columns.";
           q10LoadState.hidden = false;
+          document.getElementById("q10-table-summary").textContent = "The CSV must contain university, beds, and miles_to_campus columns.";
         }
 
         cities = summarizeCities(records, cityIndex, stateIndex, priceIndex).cities;
@@ -3851,18 +3963,21 @@
         q7ResultCount.textContent = "Results unavailable";
         q7LoadState.textContent = "Sale data could not be loaded. Please try again later.";
         q7LoadState.setAttribute("role", "alert");
+        updateQuestionTable("q7", [], "Sale data could not be loaded. Please try again later.");
         q8Answer.textContent = "Days-on-market results could not be calculated.";
         q8ResultCount.textContent = "Results unavailable";
         q8Validation.textContent = "Sale data could not be loaded. Please try again later.";
         q8Validation.hidden = false;
         q8LoadState.textContent = "Sale data could not be loaded. Please try again later.";
         q8LoadState.setAttribute("role", "alert");
+        updateQuestionTable("q8", [], "Sale data could not be loaded. Please try again later.");
         q9City.disabled = true;
         q9Year.disabled = true;
         q9Answer.textContent = "Monthly sale counts could not be calculated.";
         q9ResultCount.textContent = "Results unavailable";
         q9LoadState.textContent = "Sale data could not be loaded. Please try again later.";
         q9LoadState.setAttribute("role", "alert");
+        updateQuestionTable("q9", [], "Sale data could not be loaded. Please try again later.");
         q10Campus.disabled = true;
         q10Budget.disabled = true;
         q10Bedrooms.disabled = true;
@@ -3871,6 +3986,8 @@
         q10ChartSummary.textContent = "Sale data could not be loaded. Please try again later.";
         q10LoadState.textContent = "Sale data could not be loaded. Please try again later.";
         q10LoadState.setAttribute("role", "alert");
+        updateQuestionTable("q10", []);
+        document.getElementById("q10-table-summary").textContent = "Sale data could not be loaded. Please try again later.";
       }
     }
 
