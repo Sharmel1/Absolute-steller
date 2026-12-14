@@ -155,7 +155,8 @@ input:focus-visible, select:focus-visible, .table-scroll:focus-visible,
 .numbers-disclosure .analysis-table-wrap { margin-top: 4px; }
 .numbers-disclosure p { color: var(--muted); }
 
-.q2-chart-row { grid-template-columns: minmax(140px, 190px) minmax(0, 1fr); gap: 5px 16px; }
+.q2-chart { gap: 10px; }
+.q2-chart-row { grid-template-columns: minmax(125px, 170px) minmax(145px, 1fr) minmax(220px, 270px); gap: 10px; }
 .dumbbell-track, .boxplot-track, .lollipop-track { position: relative; margin-inline: 8px; height: 24px; }
 .dumbbell-track::before, .lollipop-track::before { content: ""; position: absolute; top: 11px; left: 0; right: 0; height: 2px; background: var(--line); }
 .dumbbell-connector, .boxplot-whisker, .lollipop-stem { position: absolute; top: 11px; height: 3px; background: var(--slate); }
@@ -163,8 +164,10 @@ input:focus-visible, select:focus-visible, .table-scroll:focus-visible,
 .dumbbell-point, .dumbbell-key, .lollipop-dot, .dot-key { width: 12px; height: 12px; border-radius: 50%; display: inline-block; background: var(--royal); }
 .dumbbell-point { position: absolute; top: 6px; transform: translateX(-50%); }
 .dumbbell-point.median, .dumbbell-key.median { background: var(--white); border: 2px solid var(--royal-dark); }
-.dumbbell-point.mean { z-index: 1; }
-.dumbbell-values { grid-column: 2; color: var(--muted); font-size: .79rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+/* Offset overlapping markers vertically without changing their horizontal values. */
+.dumbbell-point.median { top: 4px; }
+.dumbbell-point.mean { top: 8px; z-index: 1; }
+.dumbbell-values { min-width: 0; color: var(--muted); font-size: .79rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .rank-key { display: inline-block; width: 24px; border-top: 3px solid var(--royal); }
 .rank-key.down { border-top: 3px dashed var(--slate); }
 .rank-key.same { border-top: 2px dotted var(--muted); }
@@ -178,8 +181,9 @@ input:focus-visible, select:focus-visible, .table-scroll:focus-visible,
 .q4-campus.is-decrease, .q4-value.is-decrease { color: #80530f; font-weight: 800; }
 html[data-theme="dark"] .q4-bar.negative { background: #e8bb6d; }
 html[data-theme="dark"] .q4-campus.is-decrease, html[data-theme="dark"] .q4-value.is-decrease { color: #f3cf92; }
-.q5-chart-row { grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 4px 14px; }
-.q5-value { grid-column: 2; text-align: left; white-space: normal; font-size: .78rem; }
+.q5-chart-row { grid-template-columns: minmax(160px, 210px) minmax(145px, 1fr) minmax(200px, 260px); gap: 10px; }
+.q5-campus, .q5-value { min-width: 0; overflow-wrap: anywhere; }
+.q5-value { text-align: left; white-space: normal; font-size: .78rem; }
 .boxplot-whisker { background: var(--navy); }
 .boxplot-box { position: absolute; top: 5px; height: 15px; background: var(--bar); border: 1px solid var(--navy); }
 .boxplot-median, .boxplot-cap { position: absolute; top: 3px; width: 2px; height: 19px; background: var(--navy); transform: translateX(-50%); }
@@ -202,8 +206,8 @@ html[data-theme="dark"] .q5-campus.slowest, html[data-theme="dark"] .q5-value.sl
   .q1-chart-city { grid-area: city; }
   .q1-chart-track { grid-area: track; }
   .q1-chart-value { grid-area: value; }
+  .q2-chart { gap: 14px; }
   .q2-chart-row, .q5-chart-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .dumbbell-values, .q5-value { grid-column: 1; }
   .q5-chart-row { grid-template-areas: "campus" "track" "value"; }
   .boxplot-track, .lollipop-track { grid-area: track; }
 }

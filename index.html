@@ -1382,7 +1382,7 @@
       * { transition: none !important; }
     }
   </style>
-  <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="explore.css?v=chart-spacing-1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1995,6 +1995,10 @@
       minimumFractionDigits: 8,
       maximumFractionDigits: 8
     });
+    const chartPercentFormat = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
     const daysFormat = new Intl.NumberFormat("en-US", {
       maximumFractionDigits: 1
     });
@@ -2401,7 +2405,7 @@
         medianPoint.style.left = `${medianPosition}%`;
         track.append(connector, medianPoint, meanPoint);
         values.className = "dumbbell-values";
-        values.textContent = `Mean ${preciseCurrency.format(city.mean)} · Median ${preciseCurrency.format(city.median)} · Gap ${precisePercentFormat.format(city.gap)}%`;
+        values.textContent = `Mean ${preciseCurrency.format(city.mean)} · Median ${preciseCurrency.format(city.median)} · Gap ${chartPercentFormat.format(city.gap)}%`;
         row.append(label, track, values);
         q2Chart.append(row);
       }
