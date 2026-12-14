@@ -23,7 +23,8 @@
   outline-offset: 3px;
 }
 .explore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
-.explore-grid label, .explore-area-inputs label, .explore-comparison label, .explore-map-select {
+.explore-grid label, .explore-area-inputs label, .explore-comparison label, .explore-map-select,
+.range-active-label, .explore-compare-type, .explore-table-controls label {
   display: grid;
   align-content: start;
   gap: 5px;
@@ -31,10 +32,14 @@
   font-size: .86rem;
   font-weight: 700;
 }
-.explore-grid select, .explore-grid input, .explore-area-inputs input, .explore-comparison select, .explore-map-select select { width: 100%; min-width: 0; }
+.explore-grid select, .explore-grid input, .explore-area-inputs input, .explore-comparison select, .explore-map-select select,
+.range-active-label select, .explore-compare-type select, .explore-table-controls select { width: 100%; min-width: 0; }
 .explore-area { margin: 20px 0 0; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
 .explore-area legend { font-weight: 700; }
 .explore-area p, .explore-block p { color: var(--muted); font-size: .9rem; }
+.explore-range-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.explore-range-grid .explore-area { min-width: 0; }
+.range-active-label { max-width: 240px; }
 .explore-area-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .explore-area-slider { position: relative; height: 36px; margin: 12px 12px 18px; touch-action: none; }
 .explore-area-track, .explore-area-selected { position: absolute; top: 15px; height: 6px; border-radius: 8px; }
@@ -44,10 +49,11 @@
 .explore-area-thumb:focus { z-index: 2; }
 .explore-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
 .explore-error { color: #b42318; font-weight: 700; }
-.explore-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+.explore-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
 .explore-stats > div { background: var(--mint); border-left: 4px solid #4169e1; padding: 16px; border-radius: 10px; }
-.explore-stats span, .explore-stats strong { display: block; }
-.explore-stats strong { color: var(--navy); font-size: clamp(1.2rem, 3vw, 1.8rem); overflow-wrap: anywhere; }
+.explore-stats span, .explore-stats strong, .explore-stats small { display: block; }
+.explore-stats strong { color: var(--navy); font-size: clamp(1rem, 2.2vw, 1.65rem); overflow-wrap: anywhere; }
+.explore-stats small { color: var(--muted); margin-top: 5px; line-height: 1.4; }
 .explore-panels, .explore-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .explore-panels > *, .explore-comparison > * { min-width: 0; }
 .explore-block { margin-top: 16px; }
@@ -57,8 +63,35 @@
 .explore-chart-bar { height: 100%; background: #4169e1; border-radius: inherit; }
 #explore-map { height: 340px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #e2e8f0; z-index: 0; }
 #explore-map[hidden] { display: none; }
+.explore-local-map { display: block; width: 100%; height: auto; margin: 12px 0; }
+.explore-local-map[hidden] { display: none; }
+.local-map-field { fill: var(--paper); stroke: var(--line); }
+.local-map-grid { stroke: var(--line); stroke-dasharray: 4 5; }
+.local-map-axis { fill: var(--muted); font-size: 13px; }
+.local-map-marker { fill: var(--royal); stroke: var(--paper); stroke-width: 3; cursor: pointer; transition: r .15s ease, fill .15s ease; }
+.local-map-marker:hover, .local-map-marker:focus-visible, .local-map-marker.is-selected { fill: #3156bb; stroke: #fbbf24; stroke-width: 4; outline: none; }
+html[data-theme="dark"] .local-map-marker:hover, html[data-theme="dark"] .local-map-marker:focus-visible,
+html[data-theme="dark"] .local-map-marker.is-selected { fill: #a7bfff; stroke: #fbbf24; }
+.explore-map-actions, .explore-table-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.explore-map-actions button, .explore-table-controls button {
+  min-height: 44px; border: 1px solid #8296b8; border-radius: 8px; padding: 8px 12px;
+  background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer;
+}
+.explore-map-actions button:focus-visible, .explore-table-controls button:focus-visible,
+.explore-map-campus-item:focus-visible { outline: 3px solid #4169e1; outline-offset: 3px; }
+.explore-map-campus-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; margin: 10px 0; }
+.explore-map-campus-list[hidden] { display: none; }
+.explore-map-campus-item { min-height: 40px; border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; background: var(--paper); color: var(--ink); text-align: left; font: inherit; font-size: .82rem; cursor: pointer; }
+.explore-map-campus-item[aria-pressed="true"] { border-color: var(--royal); color: var(--royal-dark); font-weight: 800; }
 .explore-map-select { max-width: 400px; margin-top: 12px; }
 .explore-comparison span { margin-top: 8px; font-weight: 400; }
+.explore-comparison .explore-comparison-label > span:last-child { white-space: pre-line; line-height: 1.6; }
+.explore-compare-type { max-width: 280px; margin: 10px 0 14px; }
+.explore-table-controls { margin: 10px 0; }
+.explore-table-controls label { min-width: 190px; }
+.explore-results-wrap { max-width: 100%; overflow-x: auto; }
+.explore-results-wrap table { min-width: 980px; }
+.explore-actions button:disabled, .explore-map-actions button:disabled { opacity: .65; cursor: wait; }
 .explore-sort { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .explore-marker { border-radius: 50%; background: #4169e1; border: 3px solid white; box-shadow: 0 1px 5px #101e35; }
 
@@ -104,8 +137,12 @@ html[data-theme="dark"] .source-card a, html[data-theme="dark"] nav a.is-active 
 html[data-theme="dark"] .skip-link { background: #3156bb; }
 @media (max-width: 680px) {
   .explore-panels, .explore-comparison { grid-template-columns: 1fr; }
-  .explore-stats { gap: 8px; }
+  .explore-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .explore-stats > div { padding: 10px; }
+  .explore-range-grid { grid-template-columns: 1fr; gap: 0; }
+  .explore-map-campus-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .explore-table-controls { align-items: stretch; flex-direction: column; }
+  .explore-table-controls label { width: 100%; }
 }
 
 .q3-slope { stroke: var(--bar); }

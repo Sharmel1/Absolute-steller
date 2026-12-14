@@ -1490,6 +1490,8 @@
             <label>Minimum sale price ($)<input id="explore-price-min" type="number" min="0" step="1" value="10000"></label>
             <label>Maximum sale price ($)<input id="explore-price-max" type="number" min="0" step="1" value="5000000"></label>
             <label>Basement<select id="explore-basement"><option value="any">Any</option><option value="1">Yes</option><option value="0">No</option><option value="unknown">Unknown</option></select></label>
+            <label>Garage<select id="explore-garage"><option value="any">Any</option><option value="1">Yes</option><option value="0">No</option><option value="unknown">Unknown</option></select></label>
+            <label>Fireplace<select id="explore-fireplace"><option value="any">Any</option><option value="1">Yes</option><option value="0">No</option><option value="unknown">Unknown</option></select></label>
             <label><span>Living area filter</span><select id="explore-area-active"><option value="no">Any living area</option><option value="yes">Use selected range</option></select></label>
           </div>
           <fieldset class="explore-area">
@@ -1506,12 +1508,46 @@
               <label>Maximum sq ft<input id="explore-area-max" type="number" min="0" step="1"></label>
             </div>
           </fieldset>
+          <div class="explore-range-grid">
+            <fieldset class="explore-area">
+              <legend>Distance to campus (miles)</legend>
+              <label class="range-active-label">Distance filter<select id="explore-distance-active"><option value="no">Any distance</option><option value="yes">Use selected range</option></select></label>
+              <p id="explore-distance-hint">Unrestricted includes all records. When active, both range endpoints are included.</p>
+              <div class="explore-area-slider" id="explore-distance-slider">
+                <div class="explore-area-track" aria-hidden="true"></div>
+                <div class="explore-area-selected" id="explore-distance-selected" aria-hidden="true"></div>
+                <button type="button" class="explore-area-thumb" id="explore-distance-min-slider" role="slider" aria-label="Minimum distance to campus" aria-orientation="horizontal" aria-describedby="explore-distance-hint"></button>
+                <button type="button" class="explore-area-thumb" id="explore-distance-max-slider" role="slider" aria-label="Maximum distance to campus" aria-orientation="horizontal" aria-describedby="explore-distance-hint"></button>
+              </div>
+              <div class="explore-area-inputs">
+                <label>Minimum miles<input id="explore-distance-min" type="number" min="0" step="0.1"></label>
+                <label>Maximum miles<input id="explore-distance-max" type="number" min="0" step="0.1"></label>
+              </div>
+            </fieldset>
+            <fieldset class="explore-area">
+              <legend>Year built</legend>
+              <label class="range-active-label">Year-built filter<select id="explore-year-built-active"><option value="no">Any year</option><option value="yes">Use selected range</option></select></label>
+              <p id="explore-year-built-hint">Unrestricted includes the record with no year. When active, both endpoints are included.</p>
+              <div class="explore-area-slider" id="explore-year-built-slider">
+                <div class="explore-area-track" aria-hidden="true"></div>
+                <div class="explore-area-selected" id="explore-year-built-selected" aria-hidden="true"></div>
+                <button type="button" class="explore-area-thumb" id="explore-year-built-min-slider" role="slider" aria-label="Earliest year built" aria-orientation="horizontal" aria-describedby="explore-year-built-hint"></button>
+                <button type="button" class="explore-area-thumb" id="explore-year-built-max-slider" role="slider" aria-label="Latest year built" aria-orientation="horizontal" aria-describedby="explore-year-built-hint"></button>
+              </div>
+              <div class="explore-area-inputs">
+                <label>Earliest year<input id="explore-year-built-min" type="number" min="1800" step="1"></label>
+                <label>Latest year<input id="explore-year-built-max" type="number" min="1800" step="1"></label>
+              </div>
+            </fieldset>
+          </div>
           <p id="explore-error" class="explore-error" role="alert" hidden></p>
           <div class="explore-actions"><button type="button" id="explore-reset">Reset All Filters</button><button type="button" id="explore-copy">Copy link</button><span id="explore-copy-status" role="status"></span></div>
         </form>
         <div class="explore-stats" aria-live="polite">
-          <div><span>Median sale price</span><strong id="explore-median">—</strong></div>
-          <div><span>Qualifying sales</span><strong id="explore-count">0</strong></div>
+          <div><span>Matching sales</span><strong id="explore-count">0</strong><small>within active filters</small></div>
+          <div><span>Median sale price</span><strong id="explore-median">—</strong><small id="explore-price-count">0 qualifying records</small></div>
+          <div><span>Median days on market</span><strong id="explore-days">—</strong><small id="explore-days-count">0 records with both dates</small></div>
+          <div><span>Median sale price per sq ft</span><strong id="explore-ppsf">—</strong><small id="explore-ppsf-count">0 records with valid area</small></div>
         </div>
         <div class="explore-panels">
           <article class="analysis-card"><h3>Median sale price by city</h3><div id="explore-city-chart" class="explore-chart" role="list" aria-label="Filtered median sale price by city"></div></article>
@@ -1519,25 +1555,39 @@
         </div>
         <article class="analysis-card explore-block">
           <h3>Campus areas on the map</h3>
-          <p>Markers show median coordinates of recorded sales, not actual university locations. Select a marker or use the campus selector below.</p>
+          <p>The local coordinate map plots median recorded sale coordinates for each campus area, not university locations. Counts reflect active filters except the location selector.</p>
+          <div class="explore-map-actions">
+            <button type="button" id="explore-map-online">Load online street map</button>
+            <button type="button" id="explore-map-local" hidden>Use local coordinate map</button>
+          </div>
+          <svg id="explore-local-map" class="explore-local-map" viewBox="0 0 900 520" role="img" aria-labelledby="explore-local-map-title explore-local-map-description">
+            <title id="explore-local-map-title">Campus areas by recorded sale coordinates</title>
+            <desc id="explore-local-map-description">A longitude and latitude plot showing each campus area's median sale coordinates. Select a marker or campus below to filter the dashboard.</desc>
+          </svg>
+          <div id="explore-map-campus-list" class="explore-map-campus-list" aria-label="Campus areas and matching sales"></div>
           <div id="explore-map" aria-label="Campus areas by median sale coordinates" hidden></div>
           <p id="explore-map-status" role="status">Loading map...</p>
           <label class="explore-map-select">Select a campus area<select id="explore-map-campus"></select></label>
         </article>
         <article class="analysis-card explore-block">
-          <h3>Compare campus areas</h3>
-          <p>Both campuses use the same Explore filters except the location selector.</p>
+          <h3>Compare cities or campus areas</h3>
+          <p>Both selections use the same filters, except that the shared location filter is ignored.</p>
+          <label class="explore-compare-type">Compare by<select id="explore-compare-type"><option value="campus">Campus area</option><option value="city">City</option></select></label>
           <div class="explore-comparison">
-            <label>First campus<select id="explore-compare-a"></select><span id="explore-compare-a-result"></span></label>
-            <label>Second campus<select id="explore-compare-b"></select><span id="explore-compare-b-result"></span></label>
+            <label class="explore-comparison-label"><span id="explore-compare-a-label">First campus area</span><select id="explore-compare-a"></select><span id="explore-compare-a-result"></span></label>
+            <label class="explore-comparison-label"><span id="explore-compare-b-label">Second campus area</span><select id="explore-compare-b"></select><span id="explore-compare-b-result"></span></label>
           </div>
         </article>
         <article class="analysis-card explore-block">
-          <h3>Filtered city results</h3>
-          <label class="explore-sort sort-control">Sort by <select id="explore-sort"><option value="price-desc">Highest median price</option><option value="price-asc">Lowest median price</option><option value="name">City name</option><option value="count-desc">Most sales</option></select></label>
-          <p>Scroll the table horizontally to see all columns.</p>
-          <div class="analysis-table-wrap" role="region" aria-label="Filtered city results table" tabindex="0">
-            <table class="analysis-table"><caption>Filtered median prices and qualifying sales by city and state</caption><thead><tr><th scope="col">City</th><th scope="col">Median sale price</th><th scope="col">Qualifying sales</th></tr></thead><tbody id="explore-table"></tbody></table>
+          <h3>Filtered results</h3>
+          <div class="explore-table-controls">
+            <label>Group results by<select id="explore-table-view"><option value="city">City</option><option value="campus">Campus area</option></select></label>
+            <label>Sort by<select id="explore-sort"><option value="price">Median sale price</option><option value="count">Number of sales</option><option value="ppsf">Median price per sq ft</option><option value="days">Median days on market</option><option value="distance">Median distance to campus</option><option value="name">Location name</option></select></label>
+            <button type="button" id="explore-sort-direction" aria-label="Sort descending">Descending</button>
+          </div>
+          <p>Metric counts show how many matching records have a valid value. Use the table's own scroll area to see all measures.</p>
+          <div class="analysis-table-wrap explore-results-wrap" role="region" aria-label="Filtered city or campus results table" tabindex="0">
+            <table class="analysis-table"><caption id="explore-table-caption">Filtered results by city</caption><thead><tr><th scope="col">City and state or campus</th><th scope="col">Associated campus or cities</th><th class="number-cell" scope="col">Sales</th><th class="number-cell" scope="col">Median sale price</th><th class="number-cell" scope="col">Median price/sq ft</th><th class="number-cell" scope="col">Median days on market</th><th class="number-cell" scope="col">Median distance</th></tr></thead><tbody id="explore-table"></tbody></table>
           </div>
           <p id="explore-empty" hidden>No sales match these filters.</p>
         </article>
@@ -1952,7 +2002,10 @@
             <li>Q7 matches the selected integer bedroom count exactly, uses the inclusive valid sale-price range, and omits missing or invalid bedroom, city, state, and price values.</li>
             <li>Q8 requires both list_date and contract_date and applies the visitor's inclusive price bounds within the underlying valid-price range of $10,000 to $5,000,000; custom bounds may be any nonnegative whole-dollar amounts. Q9 counts all rows with sale_date for the selected city and year, without a price restriction. Q10 applies the selected campus, nonnegative maximum budget, and minimum bedroom count while retaining the $10,000 to $5,000,000 inclusive valid-price range; it reports matching sales separately from rows with a valid miles_to_campus value.</li>
             <li>Keep sales with repeated street addresses. Use listing_id as the unique sale identifier.</li>
-            <li>Explore applies shared filters to valid sale prices, including both selected price endpoints. Year uses sale_date and bedrooms match exactly. A living-area range excludes missing and zero areas; without a range they remain included. Basement blanks are Unknown, not No. Campus comparisons apply the other Explore filters but ignore its location selector. Map markers show median sale coordinates, not university locations.</li>
+            <li>Explore always requires a valid sale price from $10,000 to $5,000,000, inclusive, and includes selected price endpoints. Sale-year and bedroom filters use sale_date and exact integer counts. Active area, distance-to-campus, and year-built ranges include both endpoints and exclude missing or invalid values; inactive ranges retain those rows. Basement, garage, and fireplace blanks are Unknown, not No.</li>
+            <li>Explore's median price per square foot is the median of each matching sale's sale_price divided by its positive living_area_sqft; it is not a ratio of medians. The displayed qualifying count is specific to each metric: price requires a valid price, price per square foot also requires positive area, days on market requires valid list and contract dates in order, and distance requires a finite nonnegative miles_to_campus value.</li>
+            <li>City groups use city and state together; campus groups use the nearest-university value recorded in university. Explore comparison applies every other active filter but ignores the selected location so the two selected cities or campuses are compared on the same basis. It reports matching sales and each metric's valid-record count.</li>
+            <li>The local campus coordinate plot uses the median latitude and longitude of each campus area's recorded sale coordinates. It does not show university locations, roads, or administrative boundaries; the source coordinates are not independently verified. Marker counts use active filters except the location selector. The optional street map uses Leaflet and OpenStreetMap tiles and loads only when requested; its markers retain the same coordinate methodology.</li>
           </ul>
         </article>
         <article class="source-card" id="source" aria-labelledby="source-heading">
